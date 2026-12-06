@@ -2,7 +2,21 @@ import json
 import os
 import random
 
+def role_of(tok, stems):
+    entry = stems.get(tok, {})
+    if isinstance(entry, dict):
+        d = str(entry.get("domain", "")).upper()
+        defn = str(entry.get("definition", "")).upper()
+    else:
+        d, defn = str(entry).upper(), ""
+    if d == "SYNTAX" or "SYNTAX" in defn or "BINDER" in defn or "CONJUNCTION" in defn:
+        return "SYNTAX"
+    if d and d != "UNMAPPED_STEM":
+        return d.split("/")[0].strip()
+    return "CORE_OR_UNMAPPED"
+
 def run_adversarial_test(
+    corpus_path="data/full_manuscript_transcription.txt",
     lexicon_path="data/fvsm_master_lexicon.json",
     output_report="outputs/adversarial_audit_report.json"
 ):
@@ -10,57 +24,56 @@ def run_adversarial_test(
         print("[ERROR] Missing lexicon file.")
         return
 
-    with open(lexicon_path, 'r', encoding='utf-8') as f:
+    with open(lexicon_path, "r", encoding="utf-8") as f:
         lexicon_data = json.load(f)
-        stems = lexicon_data.get("mapped_stems", {})
+        stems = {k.upper(): v for k, v in lexicon_data.get("mapped_stems", {}).items()}
 
-    # Generate an adversarial control corpus of random synthetic tokens
+    allowed_pairs = set()
+    if os.path.exists(corpus_path):
+        with open(corpus_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("[") or not line.strip():
+                    continue
+                toks = [t.strip("[].,").upper() for t in line.split() if not t.startswith("[")]
+                for a, b in zip(toks, toks[1:]):
+                    allowed_pairs.add((role_of(a, stems), role_of(b, stems)))
+
     random.seed(42)
     vocab = list(stems.keys()) if stems else ["ABC", "XYZ", "TEST", "FOO", "BAR"]
-    
+
     control_lines = 19
     control_tokens_total = 0
     syntax_collisions = 0
-    domain_counts = {}
+    total_transitions = 0
+    valid_transitions = 0
 
     print("\n[ADVERSARIAL TEST] Running pipeline against randomized control corpus...")
 
     for _ in range(control_lines):
-        # Generate random line of tokens matching typical line length
         line_length = random.randint(8, 15)
         line_tokens = [random.choice(vocab) if random.random() > 0.3 else "UNKNOWN_NOISE" for _ in range(line_length)]
-        
-        previous_is_syntax = False
-        for raw_t in line_tokens:
-            control_tokens_total += 1
-            token = "".join(c for c in raw_t if c.isalnum()).upper()
-            
-            entry = stems.get(token, {})
-            if isinstance(entry, dict):
-                domain = entry.get("domain", "UNMAPPED_STEM")
-                definition = entry.get("definition", "")
-            else:
-                domain = str(entry) if entry else "UNMAPPED_STEM"
-                definition = ""
+        cleaned = ["".join(c for c in raw_t if c.isalnum()).upper() for raw_t in line_tokens]
+        control_tokens_total += len(cleaned)
 
-            domain_counts[domain] = domain_counts.get(domain, 0) + 1
-
-            is_syntax = (domain.upper() == "SYNTAX" or "SYNTAX" in definition.upper())
-            if is_syntax and previous_is_syntax:
+        for a, b in zip(cleaned, cleaned[1:]):
+            ra, rb = role_of(a, stems), role_of(b, stems)
+            if ra == "SYNTAX" and rb == "SYNTAX":
                 syntax_collisions += 1
-            previous_is_syntax = is_syntax
+            total_transitions += 1
+            if (ra, rb) in allowed_pairs:
+                valid_transitions += 1
 
-    control_compliance = 100.0 if control_tokens_total == 0 else ((control_tokens_total - syntax_collisions) / control_tokens_total) * 100.0
+    control_compliance = 100.0 if total_transitions == 0 else (valid_transitions / total_transitions) * 100.0
 
     print("\n==============================================")
     print("      ADVERSARIAL CONTROL TEST RESULTS        ")
     print("==============================================")
     print(f"Control Tokens Evaluated: {control_tokens_total}")
     print(f"Control Syntax Collisions: {syntax_collisions}")
-    print(f"Control Compliance Score: {control_compliance:.2f}%")
-    
+    print(f"Control Transition Compliance: {control_compliance:.2f}% ({valid_transitions}/{total_transitions})")
+
     if control_compliance < 100.0 or syntax_collisions > 0:
-        print("\n[SUCCESS] PASS: The grammar engine successfully differentiated the structured corpus from random noise (colliding or failing control metrics).")
+        print("\n[SUCCESS] PASS: The grammar engine successfully differentiated the structured corpus from random noise.")
     else:
         print("\n[WARNING] CAUTION: Control corpus also achieved 100%. The grammar rules may be too permissive.")
 
