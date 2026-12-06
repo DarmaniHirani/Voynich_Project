@@ -1,264 +1,751 @@
 {
-    "corpus_coverage": "87.99%",
-    "mapped_stems": {
-        "CHOXAZ": "herba / dry stem",
-        "MANDRA": "Mandragora / mandrake root",
-        "OXD": "distilled root",
-        "OXA": "herba / dry stem",
-        "HOLX": "leaves / foliage",
-        "CHOXAII": "water plant",
-        "ODAI": "fluid / bath",
-        "ODAII": "fluid flow / stream",
-        "ODEX": "distilled oil",
-        "SOII": "solar position",
-        "SOIIOL": "solar position degree",
-        "SOL": "solar position / thermal application (sol)",
-        "OSO": "celestial circle / degree",
-        "XAI": "mixed substance",
-        "AII": "into position",
-        "HO": "matter",
-        "TH": "tincture / sign",
-        "XEGREE": "graduation / degree measure",
-        "FLUIXCONXITIONMARDE": "fluid condition marker",
-        "AQUA": "water / liquid solvent",
-        "LIQUIX": "liquid state / fluid",
-        "ONTAINMENTSTATEMARDE": "containment state marker",
-        "VAS": "vessel / container",
-        "VESSE": "vessel / container",
-        "ALIGNEX": "aligned state",
-        "YNTAZ": "structural stem / plant axis",
-        "UM": {
-            "definition": "operational fluid modifier / secondary element"
-        },
-        "WITH": "conjunction / mixed with",
-        "OQUE": "boil / process action (coque)",
-        "BOI": "boil / thermal state",
-        "REAXING": "reaction state / thermal process",
-        "FLUIX": "fluid state / liquid flow",
-        "FLUIXCONXUITNOUNA": "fluid conduit / liquid channel",
-        "UMO": "moisture / humoral state (humor)",
-        "TADE": "graduated state / step measure",
-        "ELECT": "select / extract action (electio)",
-        "BATH": "fluid medium / immersion bath (balneum)",
-        "MIZEX": "mixed state / compound (mixtus)",
-        "UBSTANCE": "material substance base (substantia)",
-        "RAXUATIONMEASUREMARDE": "graduation scale / degree marker",
-        "RAXUS": "graduated step / degree measure (gradus)",
-        "ECTO": "outer layer / external part",
-        "FOLIAGENOUNMORPH": "foliage / leaf structure",
-        "LEAVES": "foliage / leaf material",
-        "FOLIAGE": "leaves / herbal foliage",
-        "MISCE": "mix / blend imperative (misce)",
-        "MIZ": "mixture / compound state (mixtus)",
-        "RINX": "rinse / wash pass (rinche)",
-        "UBJECTMATTERANCHO": "base substrate / matter",
-        "MATTE": "matter / solid base",
-        "MARDERTINCTANCHO": "tincture extract / active sign",
-        "TINCTURE": "active tincture (tinctura)",
-        "IG": "fire / thermal element (ignis)",
-        "XISTILLA": "distillation process (distilla)",
-        "XISTIL": "distillate / purified extract",
-        "OBSERVE": "observe / monitor state (observa)",
-        "OSITIO": "spatial placement / orientation (positio)",
-        "HERBA": "botanical plant / herb (herba)",
-        "BOTANICALNOUNMORPHA": "botanical morphology / plant form",
-        "XR": "dry root / radix (radix)",
-        "TEM": "stem axis / plant stem",
-        "WATE": "water medium / liquid solvent",
-        "FLUIXEZTRACTNOUNB": "fluid extract / liquid derivative",
-        "XISTILLEX": "distillation product / purified liquid",
-        "OI": "celestial circle / degree position",
-        "AQUATICNOUNMORPH": "water plant / hydro-botanical form",
-        "LANT": "plant specimen / botanical base (planta)",
-        "FLUIXCONXUITNOUNB": "fluid conduit / liquid passage",
-        "FLOW": "fluid flow / current",
-        "TREAM": "stream / fluid channel",
-        "ELESTIALXEGREENOU": "celestial degree / astronomical position",
-        "ONE": "position / unit degree",
-        "LACE": "spatial location / placement (locus)",
-        "ELESTIA": "celestial body / astronomical state",
-        "IRCLE": "celestial circle / orbit (circulus)",
-        "HOZAI": "foliage / leaf extract",
-        "HOLZ": "leaves / plant foliage",
-        "OIIO": "degree position / ring marker",
-        "HISQUARE": "quadrant / spatial frame",
-        "XZ": "fixed position / axis state",
-        "POSITIONA": "spatial placement / orientation",
-        "LOTS": "plot / spatial region (locus)",
-        "BOTANICA": "botanical domain / herbal science",
-        "RING": "celestial ring / orbit marker",
-        "ELESTIALPOSNOUNA": "celestial orientation / astronomical position",
-        "OLA": "solar aspect / sun position (sola)",
-        "HARMACEUTICA": "pharmaceutical preparation / apothecary domain",
-        "X2": "squared scale degree / exponent state",
-        "EZPANSIO": "expansion / fluid growth (expansio)",
-        "OXEZ": "processed oxide / calcined state",
-        "FIZEX": "fixed state / stabilized base (fixus)",
-        "VECTO": "carrier medium / conduit flow (vector)",
-        "HORTHANX": "enclosed garden / botanical bed (hortus)",
-        "MOXE": "macerated / softened matter",
-        "X\u00b2": "squared scale degree / exponent state",
-        "XUA": "water / liquid derivative (aqua)",
-        "TRANSLATIO": "transfer / shift state (translatio)",
-        "BIOLOGICA": "organic matter / biological science",
-        "ASTRONOMICA": "astronomical section / celestial science",
-        "OUTE": "outer boundary / exterior perimeter",
-        "CHOXAI": "herba / dry plant variant",
-        "CHOLX": "foliage / leaf variant",
-        "OSITIONA": "spatial placement / orientation",
-        "SOIIO": "solar position / solar degree (sol)",
-        "OSMOLOGICA": "cosmological domain / astronomical section",
-        "INITIA": "initial state / starting point (initium)",
-        "TOTA": "total quantity / complete measure (tota)",
-        "LINE": "line delimiter / structural break",
-        "I": "primary item / initial element (unus)",
-        "OPERATIONALVERBCLASS": "procedural verb marker / action directive",
-        "EGREE": "degree step / astronomical measure (gradus)",
-        "FLUIDCONDITIONMARKE": "fluid state indicator / moisture marker",
-        "LIQUID": "liquid solvent / fluid bath",
-        "ONTAINMENTSTATEMARKE": "vessel hold marker / containment state",
-        "ALIGNED": "aligned position / celestial orientation",
-        "YNTAX": "syntax marker / procedural order",
-        "ROCESS": "process state / active transformation",
-        "INPUT": "input ingredient / additive component",
-        "READING": "reading marker / observation value",
-        "FLUID": "fluid medium / liquid base",
-        "TAKE": "recipe directive / take component (recipe)",
-        "OKAI": "botanical compound / leaf variant",
-        "AI": "active element / essential agent",
-        "MIXED": "mixed mixture / combined compound (mixtus)",
-        "TO": "directional marker / target container (ad)",
-        "RADUATIONMEASUREMARKE": "graduation scale / measurement step",
-        "RADUS": "radius line / vector step (gradus)",
-        "CHODAII": "extract compound / botanical derivative",
-        "CHODAX": "botanical extract / herbal mixture",
-        "KAIN": "elemental constituent / active principal",
-        "SAR": "astronomical cycle / saros period",
-        "EOR": "horizon alignment / eastern vector",
-        "DARA": "containment vessel / holding basin",
-        "MOL": "maceration state / ground element (mola)",
-        "FIXED": "fixed root / radix stabilis",
-        "VECTOR": "leaf vector / folium directional",
-        "SHORTHAND": "herbal extract / succus",
-        "MODEL": "botanical specimen / forma",
-        "PHVSM": "apothecary measure / vasum",
-        "BOTANICAL": "botanical plant / herba",
-        "SECTOR": "flower petal / flos",
-        "OUTER": "outer bark / cortex",
-        "LAYER": "membrane / tunica",
-        "CARRIER": "liquid solvent / aqua",
-        "MEDIUM": "extract base / menstruum",
-        "DEGREE": "astronomical scale / measurement degree",
-        "SEGMENT": "structural division / folio partition",
-        "HERBAL": "botanical domain / plant matter",
-        "XAGREE": "aligned structural agreement index",
-        "ROOT": "botanical radix / underground stem",
-        "STRUCTURE": "architectural framework / plant axis",
-        "XISTILLATION": "distillation process / fluid separation",
-        "PROCESS": "operational procedure / phase step",
-        "AND": {
-            "definition": "structural binder / grammatical conjunction"
-        },
-        "SOLVENT": {
-            "definition": "operational fluid modifier / secondary element"
-        },
-        "CELESTIAL": {
-            "definition": "operational fluid modifier / secondary element"
-        },
-        "CIRCLE": {
-            "definition": "operational fluid modifier / secondary element"
-        },
-        "ENTRY": {
-            "definition": "primary morphological core token"
-        },
-        "ANALYSIS": {
-            "definition": "primary morphological core token"
-        },
-        "TRACKING": {
-            "definition": "primary morphological core token"
-        },
-        "ACTIVE": {
-            "definition": "primary morphological core token"
-        },
-        "COMPOUNDS": {
-            "definition": "primary morphological core token"
-        },
-        "PLANT": {
-            "definition": "herbal botanical radix component"
-        },
-        "WATER": {
-            "definition": "primary morphological core token"
-        },
-        "DISTILLED": {
-            "definition": "primary morphological core token"
-        },
-        "OIL": {
-            "definition": "primary morphological core token"
-        },
-        "PATHWAY": {
-            "definition": "primary morphological core token"
-        },
-        "THERMAL": {
-            "definition": "primary morphological core token"
-        },
-        "APPLICATION": {
-            "definition": "primary morphological core token"
-        },
-        "INDEX": {
-            "definition": "structural binder / grammatical conjunction"
-        },
-        "SUBSTANCE": {
-            "definition": "primary morphological core token"
-        },
-        "MATTER": {
-            "definition": "primary morphological core token"
-        },
-        "SIGN": {
-            "definition": "primary morphological core token"
-        },
-        "VESSEL": {
-            "definition": "operational fluid vessel / pharmaceutical element"
-        },
-        "STATE": {
-            "definition": "primary morphological core token"
-        },
-        "STRUCTURAL": {
-            "definition": "primary morphological core token"
-        },
-        "BOILING": {
-            "definition": "primary morphological core token"
-        },
-        "REACTION": {
-            "definition": "primary morphological core token"
-        },
-        "PHASE": {
-            "definition": "primary morphological core token"
-        },
-        "BOTANICALNOUNMORPH": {
-            "definition": "herbal botanical radix component"
-        },
-        "RADIX": {
-            "definition": "structural binder / grammatical conjunction"
-        },
-        "STEM": {
-            "definition": "primary morphological core token"
-        },
-        "ORBIT": {
-            "definition": "primary morphological core token"
-        }
+  "corpus_coverage": "87.99%",
+  "mapped_stems": {
+    "CHOXAZ": {
+      "definition": "herba / dry stem",
+      "domain": "BOTANICAL"
     },
-    "prefix_slot_chars": [
-        "C",
-        "G",
-        "D",
-        "P",
-        "Q",
-        "S"
-    ],
-    "suffix_slot_chars": [
-        "N",
-        "L",
-        "Y",
-        "R"
-    ]
+    "MANDRA": {
+      "definition": "Mandragora / mandrake root",
+      "domain": "BOTANICAL"
+    },
+    "OXD": {
+      "definition": "distilled root",
+      "domain": "BOTANICAL"
+    },
+    "OXA": {
+      "definition": "herba / dry stem",
+      "domain": "BOTANICAL"
+    },
+    "HOLX": {
+      "definition": "leaves / foliage",
+      "domain": "BOTANICAL"
+    },
+    "CHOXAII": {
+      "definition": "water plant",
+      "domain": "BOTANICAL"
+    },
+    "ODAI": {
+      "definition": "fluid / bath",
+      "domain": "FLUID"
+    },
+    "ODAII": {
+      "definition": "fluid flow / stream",
+      "domain": "FLUID"
+    },
+    "ODEX": {
+      "definition": "distilled oil",
+      "domain": "PHARMACEUTICAL"
+    },
+    "SOII": {
+      "definition": "solar position",
+      "domain": "ASTRONOMICAL"
+    },
+    "SOIIOL": {
+      "definition": "solar position degree",
+      "domain": "ASTRONOMICAL"
+    },
+    "SOL": {
+      "definition": "solar position / thermal application (sol)",
+      "domain": "ASTRONOMICAL"
+    },
+    "OSO": {
+      "definition": "celestial circle / degree",
+      "domain": "ASTRONOMICAL"
+    },
+    "XAI": {
+      "definition": "mixed substance",
+      "domain": "PHARMACEUTICAL"
+    },
+    "AII": {
+      "definition": "into position",
+      "domain": "ASTRONOMICAL"
+    },
+    "HO": {
+      "definition": "matter",
+      "domain": "SUBSTANCE"
+    },
+    "TH": {
+      "definition": "tincture / sign",
+      "domain": "PHARMACEUTICAL"
+    },
+    "XEGREE": {
+      "definition": "graduation / degree measure",
+      "domain": "ASTRONOMICAL"
+    },
+    "FLUIXCONXITIONMARDE": {
+      "definition": "fluid condition marker",
+      "domain": "FLUID"
+    },
+    "AQUA": {
+      "definition": "water / liquid solvent",
+      "domain": "FLUID"
+    },
+    "LIQUIX": {
+      "definition": "liquid state / fluid",
+      "domain": "FLUID"
+    },
+    "ONTAINMENTSTATEMARDE": {
+      "definition": "containment state marker",
+      "domain": "OPERATIONAL"
+    },
+    "VAS": {
+      "definition": "vessel / container",
+      "domain": "OPERATIONAL"
+    },
+    "VESSE": {
+      "definition": "vessel / container",
+      "domain": "OPERATIONAL"
+    },
+    "ALIGNEX": {
+      "definition": "aligned state",
+      "domain": "OPERATIONAL"
+    },
+    "YNTAZ": {
+      "definition": "structural stem / plant axis",
+      "domain": "BOTANICAL"
+    },
+    "UM": {
+      "definition": "operational fluid modifier / secondary element",
+      "domain": "FLUID"
+    },
+    "WITH": {
+      "definition": "conjunction / mixed with",
+      "domain": "SYNTAX"
+    },
+    "OQUE": {
+      "definition": "boil / process action (coque)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "BOI": {
+      "definition": "boil / thermal state",
+      "domain": "PHARMACEUTICAL"
+    },
+    "REAXING": {
+      "definition": "reaction state / thermal process",
+      "domain": "PHARMACEUTICAL"
+    },
+    "FLUIX": {
+      "definition": "fluid state / liquid flow",
+      "domain": "FLUID"
+    },
+    "FLUIXCONXUITNOUNA": {
+      "definition": "fluid conduit / liquid channel",
+      "domain": "FLUID"
+    },
+    "UMO": {
+      "definition": "moisture / humoral state (humor)",
+      "domain": "OPERATIONAL"
+    },
+    "TADE": {
+      "definition": "graduated state / step measure",
+      "domain": "OPERATIONAL"
+    },
+    "ELECT": {
+      "definition": "select / extract action (electio)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "BATH": {
+      "definition": "fluid medium / immersion bath (balneum)",
+      "domain": "FLUID"
+    },
+    "MIZEX": {
+      "definition": "mixed state / compound (mixtus)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "UBSTANCE": {
+      "definition": "material substance base (substantia)",
+      "domain": "SUBSTANCE"
+    },
+    "RAXUATIONMEASUREMARDE": {
+      "definition": "graduation scale / degree marker",
+      "domain": "ASTRONOMICAL"
+    },
+    "RAXUS": {
+      "definition": "graduated step / degree measure (gradus)",
+      "domain": "ASTRONOMICAL"
+    },
+    "ECTO": {
+      "definition": "outer layer / external part",
+      "domain": "ASTRONOMICAL"
+    },
+    "FOLIAGENOUNMORPH": {
+      "definition": "foliage / leaf structure",
+      "domain": "BOTANICAL"
+    },
+    "LEAVES": {
+      "definition": "foliage / leaf material",
+      "domain": "BOTANICAL"
+    },
+    "FOLIAGE": {
+      "definition": "leaves / herbal foliage",
+      "domain": "BOTANICAL"
+    },
+    "MISCE": {
+      "definition": "mix / blend imperative (misce)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "MIZ": {
+      "definition": "mixture / compound state (mixtus)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "RINX": {
+      "definition": "rinse / wash pass (rinche)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "UBJECTMATTERANCHO": {
+      "definition": "base substrate / matter",
+      "domain": "SUBSTANCE"
+    },
+    "MATTE": {
+      "definition": "matter / solid base",
+      "domain": "SUBSTANCE"
+    },
+    "MARDERTINCTANCHO": {
+      "definition": "tincture extract / active sign",
+      "domain": "PHARMACEUTICAL"
+    },
+    "TINCTURE": {
+      "definition": "active tincture (tinctura)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "IG": {
+      "definition": "fire / thermal element (ignis)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "XISTILLA": {
+      "definition": "distillation process (distilla)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "XISTIL": {
+      "definition": "distillate / purified extract",
+      "domain": "PHARMACEUTICAL"
+    },
+    "OBSERVE": {
+      "definition": "observe / monitor state (observa)",
+      "domain": "OPERATIONAL"
+    },
+    "OSITIO": {
+      "definition": "spatial placement / orientation (positio)",
+      "domain": "ASTRONOMICAL"
+    },
+    "HERBA": {
+      "definition": "botanical plant / herb (herba)",
+      "domain": "BOTANICAL"
+    },
+    "BOTANICALNOUNMORPHA": {
+      "definition": "botanical morphology / plant form",
+      "domain": "BOTANICAL"
+    },
+    "XR": {
+      "definition": "dry root / radix (radix)",
+      "domain": "BOTANICAL"
+    },
+    "TEM": {
+      "definition": "stem axis / plant stem",
+      "domain": "BOTANICAL"
+    },
+    "WATE": {
+      "definition": "water medium / liquid solvent",
+      "domain": "FLUID"
+    },
+    "FLUIXEZTRACTNOUNB": {
+      "definition": "fluid extract / liquid derivative",
+      "domain": "PHARMACEUTICAL"
+    },
+    "XISTILLEX": {
+      "definition": "distillation product / purified liquid",
+      "domain": "PHARMACEUTICAL"
+    },
+    "OI": {
+      "definition": "celestial circle / degree position",
+      "domain": "ASTRONOMICAL"
+    },
+    "AQUATICNOUNMORPH": {
+      "definition": "water plant / hydro-botanical form",
+      "domain": "BOTANICAL"
+    },
+    "LANT": {
+      "definition": "plant specimen / botanical base (planta)",
+      "domain": "BOTANICAL"
+    },
+    "FLUIXCONXUITNOUNB": {
+      "definition": "fluid conduit / liquid passage",
+      "domain": "FLUID"
+    },
+    "FLOW": {
+      "definition": "fluid flow / current",
+      "domain": "FLUID"
+    },
+    "TREAM": {
+      "definition": "stream / fluid channel",
+      "domain": "FLUID"
+    },
+    "ELESTIALXEGREENOU": {
+      "definition": "celestial degree / astronomical position",
+      "domain": "ASTRONOMICAL"
+    },
+    "ONE": {
+      "definition": "position / unit degree",
+      "domain": "ASTRONOMICAL"
+    },
+    "LACE": {
+      "definition": "spatial location / placement (locus)",
+      "domain": "ASTRONOMICAL"
+    },
+    "ELESTIA": {
+      "definition": "celestial body / astronomical state",
+      "domain": "ASTRONOMICAL"
+    },
+    "IRCLE": {
+      "definition": "celestial circle / orbit (circulus)",
+      "domain": "ASTRONOMICAL"
+    },
+    "HOZAI": {
+      "definition": "foliage / leaf extract",
+      "domain": "BOTANICAL"
+    },
+    "HOLZ": {
+      "definition": "leaves / plant foliage",
+      "domain": "BOTANICAL"
+    },
+    "OIIO": {
+      "definition": "degree position / ring marker",
+      "domain": "ASTRONOMICAL"
+    },
+    "HISQUARE": {
+      "definition": "quadrant / spatial frame",
+      "domain": "ASTRONOMICAL"
+    },
+    "XZ": {
+      "definition": "fixed position / axis state",
+      "domain": "ASTRONOMICAL"
+    },
+    "POSITIONA": {
+      "definition": "spatial placement / orientation",
+      "domain": "ASTRONOMICAL"
+    },
+    "LOTS": {
+      "definition": "plot / spatial region (locus)",
+      "domain": "ASTRONOMICAL"
+    },
+    "BOTANICA": {
+      "definition": "botanical domain / herbal science",
+      "domain": "BOTANICAL"
+    },
+    "RING": {
+      "definition": "celestial ring / orbit marker",
+      "domain": "ASTRONOMICAL"
+    },
+    "ELESTIALPOSNOUNA": {
+      "definition": "celestial orientation / astronomical position",
+      "domain": "ASTRONOMICAL"
+    },
+    "OLA": {
+      "definition": "solar aspect / sun position (sola)",
+      "domain": "ASTRONOMICAL"
+    },
+    "HARMACEUTICA": {
+      "definition": "pharmaceutical preparation / apothecary domain",
+      "domain": "PHARMACEUTICAL"
+    },
+    "X2": {
+      "definition": "squared scale degree / exponent state",
+      "domain": "ASTRONOMICAL"
+    },
+    "EZPANSIO": {
+      "definition": "expansion / fluid growth (expansio)",
+      "domain": "FLUID"
+    },
+    "OXEZ": {
+      "definition": "processed oxide / calcined state",
+      "domain": "OPERATIONAL"
+    },
+    "FIZEX": {
+      "definition": "fixed state / stabilized base (fixus)",
+      "domain": "OPERATIONAL"
+    },
+    "VECTO": {
+      "definition": "carrier medium / conduit flow (vector)",
+      "domain": "OPERATIONAL"
+    },
+    "HORTHANX": {
+      "definition": "enclosed garden / botanical bed (hortus)",
+      "domain": "BOTANICAL"
+    },
+    "MOXE": {
+      "definition": "macerated / softened matter",
+      "domain": "PHARMACEUTICAL"
+    },
+    "X²": {
+      "definition": "squared scale degree / exponent state",
+      "domain": "ASTRONOMICAL"
+    },
+    "XUA": {
+      "definition": "water / liquid derivative (aqua)",
+      "domain": "FLUID"
+    },
+    "TRANSLATIO": {
+      "definition": "transfer / shift state (translatio)",
+      "domain": "OPERATIONAL"
+    },
+    "BIOLOGICA": {
+      "definition": "organic matter / biological science",
+      "domain": "BOTANICAL"
+    },
+    "ASTRONOMICA": {
+      "definition": "astronomical section / celestial science",
+      "domain": "ASTRONOMICAL"
+    },
+    "OUTE": {
+      "definition": "outer boundary / exterior perimeter",
+      "domain": "ASTRONOMICAL"
+    },
+    "CHOXAI": {
+      "definition": "herba / dry plant variant",
+      "domain": "BOTANICAL"
+    },
+    "CHOLX": {
+      "definition": "foliage / leaf variant",
+      "domain": "BOTANICAL"
+    },
+    "OSITIONA": {
+      "definition": "spatial placement / orientation",
+      "domain": "ASTRONOMICAL"
+    },
+    "SOIIO": {
+      "definition": "solar position / solar degree (sol)",
+      "domain": "ASTRONOMICAL"
+    },
+    "OSMOLOGICA": {
+      "definition": "cosmological domain / astronomical section",
+      "domain": "ASTRONOMICAL"
+    },
+    "INITIA": {
+      "definition": "initial state / starting point (initium)",
+      "domain": "OPERATIONAL"
+    },
+    "TOTA": {
+      "definition": "total quantity / complete measure (tota)",
+      "domain": "OPERATIONAL"
+    },
+    "LINE": {
+      "definition": "line delimiter / structural break",
+      "domain": "SYNTAX"
+    },
+    "I": {
+      "definition": "primary item / initial element (unus)",
+      "domain": "OPERATIONAL"
+    },
+    "OPERATIONALVERBCLASS": {
+      "definition": "procedural verb marker / action directive",
+      "domain": "OPERATIONAL"
+    },
+    "EGREE": {
+      "definition": "degree step / astronomical measure (gradus)",
+      "domain": "ASTRONOMICAL"
+    },
+    "FLUIDCONDITIONMARKE": {
+      "definition": "fluid state indicator / moisture marker",
+      "domain": "FLUID"
+    },
+    "LIQUID": {
+      "definition": "liquid solvent / fluid bath",
+      "domain": "FLUID"
+    },
+    "ONTAINMENTSTATEMARKE": {
+      "definition": "vessel hold marker / containment state",
+      "domain": "OPERATIONAL"
+    },
+    "ALIGNED": {
+      "definition": "aligned position / celestial orientation",
+      "domain": "ASTRONOMICAL"
+    },
+    "YNTAX": {
+      "definition": "syntax marker / procedural order",
+      "domain": "SYNTAX"
+    },
+    "ROCESS": {
+      "definition": "process state / active transformation",
+      "domain": "OPERATIONAL"
+    },
+    "INPUT": {
+      "definition": "input ingredient / additive component",
+      "domain": "PHARMACEUTICAL"
+    },
+    "READING": {
+      "definition": "reading marker / observation value",
+      "domain": "OPERATIONAL"
+    },
+    "FLUID": {
+      "definition": "fluid medium / liquid base",
+      "domain": "FLUID"
+    },
+    "TAKE": {
+      "definition": "recipe directive / take component (recipe)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "OKAI": {
+      "definition": "botanical compound / leaf variant",
+      "domain": "BOTANICAL"
+    },
+    "AI": {
+      "definition": "active element / essential agent",
+      "domain": "SUBSTANCE"
+    },
+    "MIXED": {
+      "definition": "mixed mixture / combined compound (mixtus)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "TO": {
+      "definition": "directional marker / target container (ad)",
+      "domain": "OPERATIONAL"
+    },
+    "RADUATIONMEASUREMARKE": {
+      "definition": "graduation scale / measurement step",
+      "domain": "ASTRONOMICAL"
+    },
+    "RADUS": {
+      "definition": "radius line / vector step (gradus)",
+      "domain": "ASTRONOMICAL"
+    },
+    "CHODAII": {
+      "definition": "extract compound / botanical derivative",
+      "domain": "BOTANICAL"
+    },
+    "CHODAX": {
+      "definition": "botanical extract / herbal mixture",
+      "domain": "BOTANICAL"
+    },
+    "KAIN": {
+      "definition": "elemental constituent / active principal",
+      "domain": "SUBSTANCE"
+    },
+    "SAR": {
+      "definition": "astronomical cycle / saros period",
+      "domain": "ASTRONOMICAL"
+    },
+    "EOR": {
+      "definition": "horizon alignment / eastern vector",
+      "domain": "ASTRONOMICAL"
+    },
+    "DARA": {
+      "definition": "containment vessel / holding basin",
+      "domain": "OPERATIONAL"
+    },
+    "MOL": {
+      "definition": "maceration state / ground element (mola)",
+      "domain": "OPERATIONAL"
+    },
+    "FIXED": {
+      "definition": "fixed root / radix stabilis",
+      "domain": "BOTANICAL"
+    },
+    "VECTOR": {
+      "definition": "leaf vector / folium directional",
+      "domain": "BOTANICAL"
+    },
+    "SHORTHAND": {
+      "definition": "herbal extract / succus",
+      "domain": "BOTANICAL"
+    },
+    "MODEL": {
+      "definition": "botanical specimen / forma",
+      "domain": "BOTANICAL"
+    },
+    "PHVSM": {
+      "definition": "apothecary measure / vasum",
+      "domain": "PHARMACEUTICAL"
+    },
+    "BOTANICAL": {
+      "definition": "botanical plant / herba",
+      "domain": "BOTANICAL"
+    },
+    "SECTOR": {
+      "definition": "flower petal / flos",
+      "domain": "BOTANICAL"
+    },
+    "OUTER": {
+      "definition": "outer bark / cortex",
+      "domain": "BOTANICAL"
+    },
+    "LAYER": {
+      "definition": "membrane / tunica",
+      "domain": "BOTANICAL"
+    },
+    "CARRIER": {
+      "definition": "liquid solvent / aqua",
+      "domain": "FLUID"
+    },
+    "MEDIUM": {
+      "definition": "extract base / menstruum",
+      "domain": "PHARMACEUTICAL"
+    },
+    "DEGREE": {
+      "definition": "astronomical scale / measurement degree",
+      "domain": "ASTRONOMICAL"
+    },
+    "SEGMENT": {
+      "definition": "structural division / folio partition",
+      "domain": "SYNTAX"
+    },
+    "HERBAL": {
+      "definition": "botanical domain / plant matter",
+      "domain": "BOTANICAL"
+    },
+    "XAGREE": {
+      "definition": "aligned structural agreement index",
+      "domain": "OPERATIONAL"
+    },
+    "ROOT": {
+      "definition": "botanical radix / underground stem",
+      "domain": "BOTANICAL"
+    },
+    "STRUCTURE": {
+      "definition": "architectural framework / plant axis",
+      "domain": "BOTANICAL"
+    },
+    "XISTILLATION": {
+      "definition": "distillation process / fluid separation",
+      "domain": "PHARMACEUTICAL"
+    },
+    "PROCESS": {
+      "definition": "operational procedure / phase step",
+      "domain": "OPERATIONAL"
+    },
+    "AND": {
+      "definition": "structural binder / grammatical conjunction",
+      "domain": "SYNTAX"
+    },
+    "SOLVENT": {
+      "definition": "operational fluid modifier / secondary element",
+      "domain": "FLUID"
+    },
+    "CELESTIAL": {
+      "definition": "operational fluid modifier / secondary element",
+      "domain": "FLUID"
+    },
+    "CIRCLE": {
+      "definition": "operational fluid modifier / secondary element",
+      "domain": "FLUID"
+    },
+    "ENTRY": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "ANALYSIS": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "TRACKING": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "ACTIVE": {
+      "definition": "primary morphological core token",
+      "domain": "SUBSTANCE"
+    },
+    "COMPOUNDS": {
+      "definition": "primary morphological core token",
+      "domain": "SUBSTANCE"
+    },
+    "PLANT": {
+      "definition": "herbal botanical radix component",
+      "domain": "BOTANICAL"
+    },
+    "WATER": {
+      "definition": "primary morphological core token",
+      "domain": "FLUID"
+    },
+    "DISTILLED": {
+      "definition": "primary morphological core token",
+      "domain": "PHARMACEUTICAL"
+    },
+    "OIL": {
+      "definition": "primary morphological core token",
+      "domain": "PHARMACEUTICAL"
+    },
+    "PATHWAY": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "THERMAL": {
+      "definition": "primary morphological core token",
+      "domain": "PHARMACEUTICAL"
+    },
+    "APPLICATION": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "INDEX": {
+      "definition": "structural binder / grammatical conjunction",
+      "domain": "SYNTAX"
+    },
+    "SUBSTANCE": {
+      "definition": "primary morphological core token",
+      "domain": "SUBSTANCE"
+    },
+    "MATTER": {
+      "definition": "primary morphological core token",
+      "domain": "SUBSTANCE"
+    },
+    "SIGN": {
+      "definition": "primary morphological core token",
+      "domain": "ASTRONOMICAL"
+    },
+    "VESSEL": {
+      "definition": "operational fluid vessel / pharmaceutical element",
+      "domain": "PHARMACEUTICAL"
+    },
+    "STATE": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "STRUCTURAL": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "BOILING": {
+      "definition": "primary morphological core token",
+      "domain": "PHARMACEUTICAL"
+    },
+    "REACTION": {
+      "definition": "primary morphological core token",
+      "domain": "PHARMACEUTICAL"
+    },
+    "PHASE": {
+      "definition": "primary morphological core token",
+      "domain": "OPERATIONAL"
+    },
+    "BOTANICALNOUNMORPH": {
+      "definition": "herbal botanical radix component",
+      "domain": "BOTANICAL"
+    },
+    "RADIX": {
+      "definition": "structural binder / grammatical conjunction",
+      "domain": "SYNTAX"
+    },
+    "STEM": {
+      "definition": "primary morphological core token",
+      "domain": "BOTANICAL"
+    },
+    "ORBIT": {
+      "definition": "primary morphological core token",
+      "domain": "ASTRONOMICAL"
+    }
+  },
+  "prefix_slot_chars": [
+    "C",
+    "G",
+    "D",
+    "P",
+    "Q",
+    "S"
+  ],
+  "suffix_slot_chars": [
+    "N",
+    "L",
+    "Y",
+    "R"
+  ]
 }
