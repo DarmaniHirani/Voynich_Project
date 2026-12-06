@@ -5,6 +5,11 @@ import re
 
 ALIASES = {
     "COQUE": "OQUE",
+    "SUMO": "UMO",
+    "OKAIN": "OKAI",
+    "QOKAIN": "OKAI",
+    "DISTILLA": "DISTILLED",
+    "THE": "TH",
 }
 
 CLASS_LABELS = {
@@ -12,9 +17,13 @@ CLASS_LABELS = {
     "OPERATIONAL_VERB_CLASS_1",
     "OPERATIONAL_VERB_CLASS_2",
     "OPERATIONAL_VERB_CLASS_3",
+    "OPERATIONAL_VERB_CLASS_4",
     "FLUID_CONDUIT_NOUN_A",
     "UNIVERSAL_BINDER_ALPHA",
     "FOLIAGE_NOUN_MORPH",
+    "SUBJECT_MATTER_ANCHOR",
+    "MARKER_TINCT_ANCHOR",
+    "BOTANICAL_NOUN_MORPH_A",
 }
 
 
@@ -23,9 +32,9 @@ def clean_eva_tokens(line_str):
     toks = []
     for raw in no_parens.split():
         cleaned = re.sub(r"[^A-Za-z0-9_]", "", raw).upper()
-        cleaned = ALIASES.get(cleaned, cleaned)
         if not cleaned or cleaned in {"→"} or cleaned.isdigit() or cleaned in CLASS_LABELS:
             continue
+        cleaned = ALIASES.get(cleaned, cleaned)
         toks.append(cleaned)
     return toks
 
