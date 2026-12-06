@@ -41,5 +41,10 @@ python3 src/test_fvsm_engine.py
 ## Key Modules (`src/`)
 
 - **Pipeline & Decipherment:** `main_pipeline.py`, `fvsm_full_decipherer.py`, `fvsm_full_automator.py`, `fvsm_codex_batch_engine.py`, `vectorized_engine.py`
-- **Validation & Controls:** `test_fvsm_engine.py`, `verify_robustness.py`, `monte_carlo_test.py`, `adversarial_control_test.py`
+- **Validation & Controls:** `test_fvsm_engine.py`, `verify_robustness.py`, `monte_carlo_test.py`, `adversarial_control_test.py`, `eva_validation_test.py`, `kfold_validation_test.py`
 - **Visual Dashboards & Notes:** `fvsm_codex_master_dashboard.html`, `fvsm_matrix_dashboard.html`, `codex_research_log.md`
+
+## Verification Baseline (`v1.0.8`)
+
+- **Lexicon & EVA Coverage:** 183 stems across 7 domains; **69.71%** (748/1,073) token coverage across 171 cleaned lines in `data/voynich_eva_full.txt`.
+- **Transition Significance:** **100.00%** full-corpus compliance vs. **77.76%** shuffled mean (`p < 0.001`, 0/1,000 ties) and **99.78%** 5-fold out-of-sample match vs. **77.61%** shuffled mean (`p < 0.001`).
