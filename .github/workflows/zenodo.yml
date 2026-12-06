@@ -31,6 +31,20 @@ jobs:
           with open(".zenodo.json", "r", encoding="utf-8") as f:
               meta = json.load(f)
           meta["version"] = tag.lstrip("v")
+if os.path.exists("CITATION.cff"):
+    from datetime import date
+    with open("CITATION.cff", "r", encoding="utf-8") as cf:
+        cff = cf.read()
+    out = []
+    for line in cff.splitlines():
+        if line.startswith("version:"):
+            out.append(f'version: "{tag.lstrip(\"v\")}"')
+        elif line.startswith("date-released:"):
+            out.append(f"date-released: {date.today().isoformat()}")
+        else:
+            out.append(line)
+    with open("CITATION.cff", "w", encoding="utf-8") as cf:
+        cf.write("\n".join(out) + "\n")
 
           def api(url, data=None, method="POST", content_type="application/json"):
               headers = {"Authorization": f"Bearer {token}"}
