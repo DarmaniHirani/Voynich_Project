@@ -20,3 +20,26 @@ If you use this repository or the Fixed Vector Shorthand Model (FVSM) analysis p
 }
 
 ```
+
+## Quick Start
+
+~~~bash
+git clone https://github.com/DarmaniHirani/Voynich_Project.git
+cd Voynich_Project
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+~~~
+
+Run the main pipeline or engine verification tests:
+
+~~~bash
+python3 src/main_pipeline.py
+python3 src/test_fvsm_engine.py
+~~~
+
+## Key Modules (`src/`)
+
+- **Pipeline & Decipherment:** `main_pipeline.py`, `fvsm_full_decipherer.py`, `fvsm_full_automator.py`, `fvsm_codex_batch_engine.py`, `vectorized_engine.py`
+- **Validation & Controls:** `test_fvsm_engine.py`, `verify_robustness.py`, `monte_carlo_test.py`, `adversarial_control_test.py`
+- **Visual Dashboards & Notes:** `fvsm_codex_master_dashboard.html`, `fvsm_matrix_dashboard.html`, `codex_research_log.md`
