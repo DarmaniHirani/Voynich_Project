@@ -18,3 +18,5 @@ If you use this repository or the Fixed Vector Shorthand Model (FVSM) analysis p
   version      = {1.0.7},
   doi          = {10.5281/zenodo.24424967}
 }
+
+```
