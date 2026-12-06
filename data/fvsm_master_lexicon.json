@@ -732,6 +732,22 @@
     "ORBIT": {
       "definition": "primary morphological core token",
       "domain": "ASTRONOMICAL"
+    },
+    "DAIN": {
+      "definition": "procedural / constituent stem (context-derived)",
+      "domain": "PHARMACEUTICAL"
+    },
+    "SHOL": {
+      "definition": "procedural / modifier stem (shol base)",
+      "domain": "OPERATIONAL"
+    },
+    "SHOLDY": {
+      "definition": "suffixed procedural / modifier form (-dy)",
+      "domain": "OPERATIONAL"
+    },
+    "CTHY": {
+      "definition": "terminal / closing procedural stem",
+      "domain": "OPERATIONAL"
     }
   },
   "prefix_slot_chars": [
