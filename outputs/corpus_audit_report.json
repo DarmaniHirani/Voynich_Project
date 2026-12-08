@@ -1,12 +1,22 @@
 {
     "project": "Voynich Manuscript Structural Decipherment Suite",
-    "timestamp": "2026-09-27 22:57:01",
+    "timestamp": "2026-12-08 20:30:44",
     "metrics": {
         "semantic_multi_domain_alignment": "89.5%",
         "refined_grammar_compliance_score": "100.0%",
         "total_folios_evaluated": 19,
         "fully_compliant_lines": 19,
         "clustering_violations": 0
+    },
+    "token_partition": {
+        "active_lines": 217,
+        "candidate_eva_stems": 585,
+        "non_stem_total": 295,
+        "non_stem_by_category": {
+            "DOMAIN_LABEL": 103,
+            "GLOSS_TOKEN": 16,
+            "METADATA_LABEL": 176
+        }
     },
     "status": "Verified 100% Structural Compliance & Multi-Domain Alignment"
 }
