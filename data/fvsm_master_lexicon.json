@@ -772,6 +772,10 @@
     "PSOIIN": {
       "definition": "prefixed/suffixed manuscript stem (p-soi-iin)",
       "domain": "PHARMACEUTICAL"
+    },
+    "KCHODAX": {
+      "definition": "prefixed/suffixed chodai-family stem (k-chodax)",
+      "domain": "BOTANICAL"
     }
   },
   "prefix_slot_chars": [
