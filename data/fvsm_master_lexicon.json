@@ -776,6 +776,14 @@
     "KCHODAX": {
       "definition": "prefixed/suffixed chodai-family stem (k-chodax)",
       "domain": "BOTANICAL"
+    },
+    "OKAII": {
+      "definition": "long-vowel variant of OKAI botanical stem",
+      "domain": "BOTANICAL"
+    },
+    "QOKAIIN": {
+      "definition": "prefixed/suffixed variant of OKAI stem (qo-kai-iin)",
+      "domain": "BOTANICAL"
     }
   },
   "prefix_slot_chars": [
