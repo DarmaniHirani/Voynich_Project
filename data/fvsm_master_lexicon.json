@@ -377,7 +377,7 @@
       "definition": "macerated / softened matter",
       "domain": "PHARMACEUTICAL"
     },
-    "X\u00b2": {
+    "X²": {
       "definition": "squared scale degree / exponent state",
       "domain": "ASTRONOMICAL"
     },
@@ -734,8 +734,8 @@
       "domain": "ASTRONOMICAL"
     },
     "DAIN": {
-      "definition": "procedural / constituent stem (context-derived)",
-      "domain": "PHARMACEUTICAL"
+      "definition": "cross-sector procedural / constituent stem (-ain; S2-S4)",
+      "domain": "OPERATIONAL"
     },
     "SHOL": {
       "definition": "procedural / modifier stem (shol base)",
@@ -762,16 +762,16 @@
       "domain": "OPERATIONAL"
     },
     "PCHODAIIN": {
-      "definition": "prefixed/suffixed variant of CHODAII (p-chodaii-n)",
-      "domain": "BOTANICAL"
+      "definition": "prefixed/suffixed procedural stem variant (p-chodaii-n; S1/S3)",
+      "domain": "OPERATIONAL"
     },
     "QOSOL": {
       "definition": "prefixed procedural/constituent stem (qo-sol)",
       "domain": "OPERATIONAL"
     },
     "PSOIIN": {
-      "definition": "prefixed/suffixed manuscript stem (p-soi-iin)",
-      "domain": "PHARMACEUTICAL"
+      "definition": "prefixed/suffixed astronomical initiator variant (p-soi-iin; S1)",
+      "domain": "ASTRONOMICAL"
     },
     "KCHODAX": {
       "definition": "prefixed/suffixed chodai-family stem (k-chodax)",
@@ -798,7 +798,7 @@
       "domain": "BOTANICAL"
     },
     "PSOIIOL": {
-      "definition": "prefixed/suffixed solar/astronomical variant (p-soiio-l)",
+      "definition": "prefixed/suffixed astronomical initiator variant (p-soiio-l; S1)",
       "domain": "ASTRONOMICAL"
     },
     "KCHOLDY": {
@@ -806,7 +806,7 @@
       "domain": "OPERATIONAL"
     },
     "PCHODAIN": {
-      "definition": "procedural / constituent stem variant",
+      "definition": "prefixed/suffixed procedural stem variant (p-chodai-n; S1/S3)",
       "domain": "OPERATIONAL"
     },
     "CTHEY": {
@@ -820,6 +820,14 @@
     "ODEZ": {
       "definition": "fluid / aquatic procedural variant near OQUE",
       "domain": "FLUID"
+    },
+    "OKAIN": {
+      "definition": "cross-sector medial/terminal procedural stem (ok-ain; S2/S4)",
+      "domain": "OPERATIONAL"
+    },
+    "QOKAIN": {
+      "definition": "prefixed cross-sector procedural stem (qo-kain; S1-S4)",
+      "domain": "OPERATIONAL"
     }
   },
   "prefix_slot_chars": [
