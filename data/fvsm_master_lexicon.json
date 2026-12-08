@@ -784,6 +784,10 @@
     "QOKAIIN": {
       "definition": "prefixed/suffixed variant of OKAI stem (qo-kai-iin)",
       "domain": "BOTANICAL"
+    },
+    "QOKEX": {
+      "definition": "prefixed/suffixed manuscript stem (qo-k-ex)",
+      "domain": "OPERATIONAL"
     }
   },
   "prefix_slot_chars": [
