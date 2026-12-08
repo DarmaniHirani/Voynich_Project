@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import random
 import re
@@ -51,6 +52,22 @@ def role_of(tok, stems):
         return "UNMAPPED"
     dom = str(entry.get("domain", "") if isinstance(entry, dict) else entry).upper()
     return dom if dom else "SUBSTANCE"
+
+
+def _mean_slot_entropy(line_list):
+    slot_counts = {}
+    for toks in line_list:
+        for idx, tok in enumerate(toks):
+            bucket = slot_counts.setdefault(tok, {})
+            slot_label = f"S{idx + 1}"
+            bucket[slot_label] = bucket.get(slot_label, 0) + 1
+    entropies = []
+    for _, counts in slot_counts.items():
+        n = sum(counts.values())
+        if n > 1:
+            h = -sum((c / n) * math.log2(c / n) for c in counts.values() if c > 0)
+            entropies.append(h)
+    return (sum(entropies) / len(entropies)) if entropies else 0.0
 
 
 def run_eva_validation(
@@ -113,6 +130,13 @@ def run_eva_validation(
     mean_shuf = sum(shuf_scores) / len(shuf_scores) if shuf_scores else 0.0
     cov_pct = (matched_toks / total_toks * 100.0) if total_toks else 0.0
 
+    real_slot_h = _mean_slot_entropy(lines)
+    shuf_slot_hs = []
+    for _ in range(min(iterations, 250)):
+        shuf_lines = [random.sample(toks, len(toks)) for toks in lines]
+        shuf_slot_hs.append(_mean_slot_entropy(shuf_lines))
+    mean_shuf_slot_h = (sum(shuf_slot_hs) / len(shuf_slot_hs)) if shuf_slot_hs else 0.0
+
     print("=== EVA Full Corpus Validation ===")
     print(f"Lines evaluated (>=2 tokens): {len(lines)}")
     print(f"Lexicon token coverage:       {matched_toks}/{total_toks} ({cov_pct:.2f}%)")
@@ -120,6 +144,12 @@ def run_eva_validation(
     print(f"Real transition compliance:   {real_s:.2f}%")
     print(f"Mean shuffled compliance:     {mean_shuf:.2f}%")
     print(f"Shuffled trials >= real:     {ties}/{iterations} (p = {p_val:.5f})")
+    print(f"Mean token slot entropy:      {real_slot_h:.4f} bits (shuffled: {mean_shuf_slot_h:.4f} bits)")
+
+    if input_only and len(lines) < 30:
+        print("Note: input_only subset is small; pair bigram p-value with slot/sector tests.")
+    if p_val >= 0.05:
+        print("Note: role-bigram compliance did not clear p < 0.05; check S1-S4 slot/sector structure.")
 
     passed = real_s > mean_shuf and p_val < 0.05
     print(f"Status: {'PASS' if passed else 'FAIL'}")
