@@ -764,6 +764,14 @@
     "PCHODAIIN": {
       "definition": "prefixed/suffixed variant of CHODAII (p-chodaii-n)",
       "domain": "BOTANICAL"
+    },
+    "QOSOL": {
+      "definition": "prefixed procedural/constituent stem (qo-sol)",
+      "domain": "OPERATIONAL"
+    },
+    "PSOIIN": {
+      "definition": "prefixed/suffixed manuscript stem (p-soi-iin)",
+      "domain": "PHARMACEUTICAL"
     }
   },
   "prefix_slot_chars": [
