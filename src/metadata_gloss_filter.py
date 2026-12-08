@@ -8,6 +8,7 @@ FOLIO_TOKEN_RE = re.compile(r"^F\d+[RV]$", re.IGNORECASE)
 METADATA_LABELS = {
     "FOLIO",
     "SECTION",
+    "INPUT",
     "LINE",
     "READING",
     "SECTOR",

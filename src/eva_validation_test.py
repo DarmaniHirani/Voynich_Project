@@ -57,6 +57,7 @@ def run_eva_validation(
     eva_path="data/voynich_eva_full.txt",
     lexicon_path="data/fvsm_master_lexicon.json",
     iterations=1000,
+    input_only=False,
 ):
     if not os.path.exists(eva_path) or not os.path.exists(lexicon_path):
         print("[ERROR] Missing EVA corpus or lexicon file.")
@@ -74,6 +75,10 @@ def run_eva_validation(
             s = line.strip()
             if not s or s.startswith("#"):
                 continue
+            if input_only:
+                if not re.match(r"^Line\s+\d+\s+Input\s*:", s, flags=re.I):
+                    continue
+                s = re.sub(r"^Line\s+\d+\s+Input\s*:\s*", "", s, flags=re.I)
             toks = clean_eva_tokens(s)
             if len(toks) >= 2:
                 lines.append(toks)

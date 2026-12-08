@@ -39,7 +39,7 @@ Line 2 Reading: <Coque (Boil / Process)> **celestial circle / degree** (in gradu
 --------------------------------------------------------------------------------
 Line 1 Input : pchodain shol qokain cthy
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_4] <CHOXAI> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER)
-Line 1 Reading: <Distilla (Distill / Observe)> **[CHOXAI]** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → <Misce (Mix / Grind)> **tincture / sign** (in vas (in vessel / aligned))
+Line 1 Reading: <Distilla (Distill / Observe)> **herba / dry plant** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → <Misce (Mix / Grind)> **tincture / sign** (in vas (in vessel / aligned))
 ----------------------------------------
 Line 2 Input : qokedy dain sholdy okain
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <FLUID_EXTRACT_NOUN_B> (CONTAINMENT_STATE_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER)
@@ -50,7 +50,7 @@ Line 2 Reading: <Coque (Boil / Process)> **distilled oil** (in vas (in vessel / 
 --------------------------------------------------------------------------------
 Line 1 Input : kcholdy qokain dain shol
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_5] <CHOLX> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER)
-Line 1 Reading: <Pone (Place / Position)> **[CHOLX]** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
+Line 1 Reading: <Pone (Place / Position)> **foliage / leaf variant** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
 ----------------------------------------
 Line 2 Input : qchodax okain cthey dain
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <BOTANICAL_NOUN_MORPH_A> → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <THE> (CONTAINMENT_STATE_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
@@ -61,7 +61,7 @@ Line 2 Reading: <Coque (Boil / Process)> **herba / dry stem** → **fluid / bath
 --------------------------------------------------------------------------------
 Line 1 Input : psoiiol sholdy qokain dain
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_4] <SOIIO> (GRADUATION_MEASURE_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
-Line 1 Reading: <Distilla (Distill / Observe)> **[SOIIO]** (in gradus (to degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree))
+Line 1 Reading: <Distilla (Distill / Observe)> **solar position / degree** (in gradus (to degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree))
 ----------------------------------------
 Line 2 Input : qosol okaii dain cthy
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <CELESTIAL_DEGREE_NOUN> (GRADUATION_MEASURE_MARKER) → <FLUID_CONDUIT_NOUN_B> → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER)
@@ -72,7 +72,7 @@ Line 2 Reading: <Coque (Boil / Process)> **celestial circle / degree** (in gradu
 --------------------------------------------------------------------------------
 Line 1 Input : qokex dain pchodaiin shol
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_1] <ODEZ> → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_4] <AQUATIC_NOUN_MORPH> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER)
-Line 1 Reading: <Coque (Boil / Process)> **[ODEZ]** → **mixed substance** (cum aqua (with liquid / degree)) → <Distilla (Distill / Observe)> **water plant** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
+Line 1 Reading: <Coque (Boil / Process)> **fluid / aquatic variant (near OQUE)** → **mixed substance** (cum aqua (with liquid / degree)) → <Distilla (Distill / Observe)> **water plant** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
 ----------------------------------------
 Line 2 Input : qchodax okain sholdy cthy
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <BOTANICAL_NOUN_MORPH_A> → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER)
@@ -186,7 +186,7 @@ Line 2 Reading: <Coque (Boil / Process)> **celestial circle / degree** (in gradu
 --------------------------------------------------------------------------------
 Line 1 Input : pchodain shol qokain cthy
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_4] <CHOXAI> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER)
-Line 1 Reading: <Distilla (Distill / Observe)> **[CHOXAI]** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → <Misce (Mix / Grind)> **tincture / sign** (in vas (in vessel / aligned))
+Line 1 Reading: <Distilla (Distill / Observe)> **herba / dry plant** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → <Misce (Mix / Grind)> **tincture / sign** (in vas (in vessel / aligned))
 ----------------------------------------
 Line 2 Input : qokedy dain sholdy okain
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <FLUID_EXTRACT_NOUN_B> (CONTAINMENT_STATE_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER)
@@ -197,7 +197,7 @@ Line 2 Reading: <Coque (Boil / Process)> **distilled oil** (in vas (in vessel / 
 --------------------------------------------------------------------------------
 Line 1 Input : kcholdy qokain dain shol
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_5] <CHOLX> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER)
-Line 1 Reading: <Pone (Place / Position)> **[CHOLX]** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
+Line 1 Reading: <Pone (Place / Position)> **foliage / leaf variant** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
 ----------------------------------------
 Line 2 Input : qchodax okain cthey dain
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <BOTANICAL_NOUN_MORPH_A> → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <THE> (CONTAINMENT_STATE_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
@@ -208,7 +208,7 @@ Line 2 Reading: <Coque (Boil / Process)> **herba / dry stem** → **fluid / bath
 --------------------------------------------------------------------------------
 Line 1 Input : psoiiol sholdy qokain dain
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_4] <SOIIO> (GRADUATION_MEASURE_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
-Line 1 Reading: <Distilla (Distill / Observe)> **[SOIIO]** (in gradus (to degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree))
+Line 1 Reading: <Distilla (Distill / Observe)> **solar position / degree** (in gradus (to degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree))
 ----------------------------------------
 Line 2 Input : qosol okaii dain cthy
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <CELESTIAL_DEGREE_NOUN> (GRADUATION_MEASURE_MARKER) → <FLUID_CONDUIT_NOUN_B> → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER)
@@ -219,7 +219,7 @@ Line 2 Reading: <Coque (Boil / Process)> **celestial circle / degree** (in gradu
 --------------------------------------------------------------------------------
 Line 1 Input : qokex dain pchodaiin shol
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_1] <ODEZ> → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_4] <AQUATIC_NOUN_MORPH> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER)
-Line 1 Reading: <Coque (Boil / Process)> **[ODEZ]** → **mixed substance** (cum aqua (with liquid / degree)) → <Distilla (Distill / Observe)> **water plant** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
+Line 1 Reading: <Coque (Boil / Process)> **fluid / aquatic variant (near OQUE)** → **mixed substance** (cum aqua (with liquid / degree)) → <Distilla (Distill / Observe)> **water plant** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **matter** (in gradus (to degree))
 ----------------------------------------
 Line 2 Input : qchodax okain sholdy cthy
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <BOTANICAL_NOUN_MORPH_A> → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER)
@@ -248,7 +248,7 @@ Line 2 Reading: <Coque (Boil / Process)> **distilled oil** (in vas (in vessel / 
 --------------------------------------------------------------------------------
 Line 1 Input : psoiiol qokaiin sholdy dain
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_4] <SOIIO> (GRADUATION_MEASURE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_B> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
-Line 1 Reading: <Distilla (Distill / Observe)> **[SOIIO]** (in gradus (to degree)) → <Coque (Boil / Process)> **fluid flow / stream** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → **mixed substance** (cum aqua (with liquid / degree))
+Line 1 Reading: <Distilla (Distill / Observe)> **solar position / degree** (in gradus (to degree)) → <Coque (Boil / Process)> **fluid flow / stream** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → **mixed substance** (cum aqua (with liquid / degree))
 ----------------------------------------
 Line 2 Input : qosol dain cthy shol
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <CELESTIAL_DEGREE_NOUN> (GRADUATION_MEASURE_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER)
@@ -259,7 +259,7 @@ Line 2 Reading: <Coque (Boil / Process)> **celestial circle / degree** (in gradu
 --------------------------------------------------------------------------------
 Line 1 Input : kcholdy qokain okax dain
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_5] <CHOLX> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → <ODAZ> → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
-Line 1 Reading: <Pone (Place / Position)> **[CHOLX]** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **[ODAZ]** → **mixed substance** (cum aqua (with liquid / degree))
+Line 1 Reading: <Pone (Place / Position)> **foliage / leaf variant** (in vas (in vessel / aligned)) → <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → **fluid / aquatic variant** → **mixed substance** (cum aqua (with liquid / degree))
 ----------------------------------------
 Line 2 Input : qchodax sholdy cthey okain
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <BOTANICAL_NOUN_MORPH_A> → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_3] <THE> (CONTAINMENT_STATE_MARKER) → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER)
@@ -270,7 +270,7 @@ Line 2 Reading: <Coque (Boil / Process)> **herba / dry stem** → <Sumo (Take / 
 --------------------------------------------------------------------------------
 Line 1 Input : qokain sholdy pchodain dain
 Line 1 Syntax : [OPERATIONAL_VERB_CLASS_1] <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_2] <FOLIAGE_NOUN_MORPH> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_4] <CHOXAI> (FLUID_CONDITION_MARKER) → <UNIVERSAL_BINDER_ALPHA> (FLUID_CONDITION_MARKER)
-Line 1 Reading: <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → <Distilla (Distill / Observe)> **[CHOXAI]** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree))
+Line 1 Reading: <Coque (Boil / Process)> **fluid / bath** (cum aqua (with liquid / degree)) → <Sumo (Take / Select)> **leaves / foliage** (in vas (in vessel / aligned)) → <Distilla (Distill / Observe)> **herba / dry plant** (cum aqua (with liquid / degree)) → **mixed substance** (cum aqua (with liquid / degree))
 ----------------------------------------
 Line 2 Input : qokedy okain cthy shol
 Line 2 Syntax : [OPERATIONAL_VERB_CLASS_1] <FLUID_EXTRACT_NOUN_B> (CONTAINMENT_STATE_MARKER) → <FLUID_CONDUIT_NOUN_A> (FLUID_CONDITION_MARKER) → [OPERATIONAL_VERB_CLASS_3] <MARKER_TINCT_ANCHOR> (CONTAINMENT_STATE_MARKER) → [OPERATIONAL_VERB_CLASS_2] <SUBJECT_MATTER_ANCHOR> (GRADUATION_MEASURE_MARKER)
