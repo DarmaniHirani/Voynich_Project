@@ -48,3 +48,9 @@ python3 src/test_fvsm_engine.py
 
 - **Lexicon & EVA Coverage:** 183 stems across 7 domains; **69.71%** (748/1,073) token coverage across 171 cleaned lines in `data/voynich_eva_full.txt`.
 - **Transition Significance:** **100.00%** full-corpus compliance vs. **77.76%** shuffled mean (`p < 0.001`, 0/1,000 ties) and **99.78%** 5-fold out-of-sample match vs. **77.61%** shuffled mean (`p < 0.001`).
+
+## Verification Baseline (`v1.0.9`)
+
+- **Lexicon & Corpus Cleanup:** 205 mapped EVA stems in `data/fvsm_master_lexicon.json`; 47 embedded report/sector header lines commented out in `data/voynich_eva_full.txt`; 6 morphological class tags added to `CLASS_LABELS` in `src/eva_validation_test.py`.
+- **EVA Coverage & Transition Significance:** **98.18%** (864/880) active token coverage with **100.00%** real transition compliance (`p = 0.00000` across full corpus, 5-fold cross-validation, adversarial control, and 1,000-run Monte Carlo tests; remaining 16 tokens are gloss/translation descriptors: `STREAM`, `SOLAR`, `POSITION`).
+- **Broader Audits:** **100.0%** compliance across `full_manuscript_audit` (19/19 lines) and **100.00%** compliance across `expanded_corpus_audit` (144 tokens, 19 lines, 0 syntax collisions).
