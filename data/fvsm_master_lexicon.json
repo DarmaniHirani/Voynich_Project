@@ -377,7 +377,7 @@
       "definition": "macerated / softened matter",
       "domain": "PHARMACEUTICAL"
     },
-    "X²": {
+    "X\u00b2": {
       "definition": "squared scale degree / exponent state",
       "domain": "ASTRONOMICAL"
     },
@@ -788,6 +788,38 @@
     "QOKEX": {
       "definition": "prefixed/suffixed manuscript stem (qo-k-ex)",
       "domain": "OPERATIONAL"
+    },
+    "QCHODAX": {
+      "definition": "prefixed botanical / compound form (q-chodax)",
+      "domain": "BOTANICAL"
+    },
+    "OKAX": {
+      "definition": "botanical compound variant near OKAI / DAIN",
+      "domain": "BOTANICAL"
+    },
+    "PSOIIOL": {
+      "definition": "prefixed/suffixed solar/astronomical variant (p-soiio-l)",
+      "domain": "ASTRONOMICAL"
+    },
+    "KCHOLDY": {
+      "definition": "suffixed procedural / modifier form (-dy)",
+      "domain": "OPERATIONAL"
+    },
+    "PCHODAIN": {
+      "definition": "procedural / constituent stem variant",
+      "domain": "OPERATIONAL"
+    },
+    "CTHEY": {
+      "definition": "procedural / syntactic modifier form",
+      "domain": "OPERATIONAL"
+    },
+    "ODAZ": {
+      "definition": "fluid / aquatic procedural variant",
+      "domain": "FLUID"
+    },
+    "ODEZ": {
+      "definition": "fluid / aquatic procedural variant near OQUE",
+      "domain": "FLUID"
     }
   },
   "prefix_slot_chars": [
