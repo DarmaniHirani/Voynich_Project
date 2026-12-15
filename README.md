@@ -35,3 +35,7 @@ Additive v3 paradigm clustering (`k5 -> kp -> k4`) improves rare-stem suffix pre
 - `src/voynich_paradigm_clusters.py`: Fits stem paradigm buckets strictly on training folios and evaluates `k5 -> kp -> k4` backoff (`0.5702` held-out accuracy and `4.4308` perplexity vs. `0.4742` / `5.1990` for `k5 -> k4`, and `0.4667` / `5.2854` under shuffled-paradigm control).
 - `tests/test_v3_paradigm_clusters.py`: Verifies training-only paradigm fitting, `k5 -> kp -> k4` accuracy/perplexity gains over `k5 -> k4` and shuffled controls, and expected `kp` bucket hit counts.
 - `python3 -m src.run_corpus_report --v2 --v3`: Includes both v2 structural verification and v3 paradigm backoff metrics in report output and `--json` / `--json-out` exports.
+
+### `v6` Structural Anchor Alignment (`--v6`)
+- `src/voynich_anchor_alignment.py`: Measures Zodiac sequence continuity (`f67r–f73v`) and cross-section Herbal `@P0` opener links into Pharmaceutical (`f88r–f102v`) and Recipes (`f103r–f116v`).
+- Run unified report across all stages (`v1`–`v6`): `python3 -m src.run_corpus_report --v6 --json-out /tmp/voynich_v6_report.json`

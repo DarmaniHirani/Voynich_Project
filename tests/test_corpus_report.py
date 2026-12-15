@@ -1,5 +1,6 @@
 """Regression tests for src/run_corpus_report.py."""
 
+import json
 import unittest
 from pathlib import Path
 
@@ -106,3 +107,21 @@ class TestCorpusReportV2Integration(unittest.TestCase):
 
         serialized = json.loads(json.dumps(_json_ready(rep)))
         self.assertIn("v2", serialized)
+
+
+class TestCorpusReportV6Integration(unittest.TestCase):
+    def test_build_report_with_v6_flag_and_json_export(self) -> None:
+        from src.run_corpus_report import _json_ready
+
+        rep = build_report(
+            IVTFF_PATH,
+            FVSM_PATH,
+            include_v6=True,
+        )
+        self.assertIn("v6", rep)
+        v6_sec = rep["v6"]
+        assert isinstance(v6_sec, dict)
+        self.assertEqual(v6_sec["zodiac_sequence"]["folio_count"], 26)
+        self.assertEqual(v6_sec["herbal_p0_links"]["reappearing_stem_count"], 15)
+        encoded = json.dumps(_json_ready(rep))
+        self.assertIn("zodiac_sequence", encoded)

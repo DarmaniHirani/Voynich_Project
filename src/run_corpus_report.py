@@ -33,6 +33,12 @@ INPUT_RE = re.compile(r"^\s*Line\s+(\d+)\s+Input\s*:\s*(.+)$", re.IGNORECASE)
 SYNTAX_RE = re.compile(r"^\s*Line\s+(\d+)\s+Syntax\s*:\s*(.+)$", re.IGNORECASE)
 
 
+from src.voynich_anchor_alignment import (
+    analyze_zodiac_sequence_continuity,
+    link_herbal_p0_to_pharma_and_recipes,
+)
+
+
 def _section_for_folio(folio: str) -> str | None:
     sec = assign_v1_section(folio)
     if sec:
@@ -56,6 +62,7 @@ def build_report(
     include_v3: bool = False,
     v2_permutations: int = 100,
     seed: int = 42,
+    include_v6: bool = False,
 ) -> dict[str, object]:
     sections = [
         "HERBAL_F1R_F25V",
@@ -189,6 +196,12 @@ def build_report(
                 alpha=1.0,
             )
         }
+    if include_v6:
+        _v6_lines = load_ivtff_lines(ivtff_path)
+        _report_payload["v6"] = {
+            "zodiac_sequence": analyze_zodiac_sequence_continuity(_v6_lines),
+            "herbal_p0_links": link_herbal_p0_to_pharma_and_recipes(_v6_lines),
+        }
 
     return _report_payload
 
@@ -211,6 +224,7 @@ def main() -> None:
     parser.add_argument("--json", "--json-out", dest="json_out", type=Path, default=None)
     parser.add_argument("--v2", action="store_true", help="Include v2 null, slot, and held-out metrics.")
     parser.add_argument("--v3", action="store_true", help="Include v3 paradigm clustering (k5 -> kp -> k4) held-out backoff metrics.")
+    parser.add_argument("--v6", action="store_true", help="Include v6 f67r-f73v zodiac sequence and Herbal @P0 cross-section alignment.")
     parser.add_argument("--v2-permutations", type=int, default=100, help="Permutations when --v2 is enabled.")
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args()
@@ -221,6 +235,7 @@ def main() -> None:
         include_v2=args.v2,
         v2_permutations=args.v2_permutations,
         include_v3=args.v3,
+        include_v6=args.v6,
     )
     sec_map: dict[str, dict[str, object]] = rep["sections"]  # type: ignore[assignment]
     fvsm_map: dict[str, object] = rep["fvsm"]  # type: ignore[assignment]
@@ -259,6 +274,24 @@ def main() -> None:
         print(
             f"- **heldout_80_20**: next_class_acc={nc['accuracy']:.3f} (ppl={nc['perplexity']:.2f}), "
             f"masked_suffix_acc={ms['accuracy']:.3f} (ppl={ms['perplexity']:.2f})"
+        )
+
+    if "v6" in rep:
+        v6_sec = rep["v6"]
+        assert isinstance(v6_sec, dict)
+        z_seq = v6_sec["zodiac_sequence"]
+        h_lnk = v6_sec["herbal_p0_links"]
+        assert isinstance(z_seq, dict) and isinstance(h_lnk, dict)
+        print("\n## v6 Anchor Alignment")
+        print(
+            f"- **zodiac_f67r_f73v**: folios={z_seq['folio_count']}, "
+            f"transitions={len(z_seq['adjacent_transitions'])}, "
+            f"repeated_stems={len(z_seq['repeated_stems'])}"
+        )
+        print(
+            f"- **herbal_p0_links**: herbal_p0_stems={h_lnk['herbal_p0_stem_count']}, "
+            f"reappearing={h_lnk['reappearing_stem_count']}, "
+            f"unlinked={len(h_lnk['unlinked_stems'])}"
         )
 
     if args.json_out is not None:
