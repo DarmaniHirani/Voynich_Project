@@ -21,6 +21,7 @@ class TestV8NgramBaselines(unittest.TestCase):
             tokens_scored = r1[key]["test_tokens"]
             acc = r1[key]["accuracy"]
             ppl = r1[key]["perplexity"]
+            self.assertEqual(tokens_scored, r1["heldout_reference"]["heldout_tokens"])
             self.assertGreater(tokens_scored, 0)
             self.assertGreaterEqual(acc, 0.0)
             self.assertLessEqual(acc, 1.0)

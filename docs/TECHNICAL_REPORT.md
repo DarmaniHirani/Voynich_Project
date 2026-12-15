@@ -12,8 +12,10 @@
 
 ## 2. v8 Baseline Comparison Suite & Observed Split Metrics
 `src/voynich_ngram_baselines.py` evaluates character and subword suffix predictors on the exact same stratified `(section_key, folio)` split (`--test-fraction 0.2`, `--seed 42`, `181` train folios, `46` held-out folios, `7,729` held-out tokens):
-- **Character n-gram baseline (`seed=42`):** `accuracy = 0.4403`, `perplexity = 2.5412` (`test_tokens = 7729`).
-- **Subword n-gram baseline (`seed=42`):** `accuracy = 0.877`, `perplexity = 1.1459` (`test_tokens = 7729`).
+- **Character n-gram baseline (`target = surface_ending_bucket`, `seed=42`):** `accuracy = 0.4798`, `perplexity = 3.8877` (`test_tokens = 7729`).
+- **Subword n-gram baseline (`target = surface_ending_bucket`, `seed=42`):** `accuracy = 0.4768`, `perplexity = 4.7497` (`test_tokens = 7729`).
+- **Held-out `masked_suffix` reference (`seed=42`):** `accuracy = 0.4742` (`majority = 0.2225`), `perplexity = 5.1990` (`k5_backoff_used = 4223`).
+- **Held-out `next_class` reference (`seed=42`):** `accuracy = 0.7619` (`majority = 0.5007`), `perplexity = 1.5747`.
 - **Test suite status:** All `34 / 34` unit tests pass (`python3 -m unittest discover -s tests -p "test_*.py" -v`).
 
 ## 3. Exact CLI Reproduction Commands

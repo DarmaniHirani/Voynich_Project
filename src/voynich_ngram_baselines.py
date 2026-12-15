@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+from src.voynich_context_clusters import surface_ending_bucket
 from src.voynich_heldout_eval import evaluate_heldout_folios, split_folios_stratified
 from src.voynich_null_model import load_ivtff_lines
 
@@ -29,39 +30,37 @@ def _iter_token_records(lines: Sequence[Any]) -> list[tuple[str, str, str]]:
     return records
 
 
-def _extract_subwords(token: str, min_len: int = 2, max_len: int = 4) -> list[str]:
-    """Extract deterministic subword substrings from a surface token."""
+def _extract_stem_subwords(token: str, min_len: int = 2, max_len: int = 4) -> list[str]:
+    """Extract deterministic subwords from the pre-ending stem without suffix peeking."""
     cleaned = token.strip()
     if not cleaned:
         return []
+    stem = cleaned[:-2] if len(cleaned) > 4 else (cleaned[:-1] if len(cleaned) > 2 else cleaned)
+    if not stem:
+        stem = cleaned[:1]
     out: list[str] = []
-    n = len(cleaned)
+    n = len(stem)
     for size in range(min_len, max_len + 1):
         if size > n:
             break
         for i in range(n - size + 1):
-            out.append(cleaned[i : i + size])
-    return out or [cleaned]
+            out.append(stem[i : i + size])
+    return out or [stem]
 
 
-def _predict_suffix_from_context(
-    context_key: str,
-    context_counts: dict[str, Counter[str]],
+def _smoothed_dist_and_pred(
+    counts: Counter[str] | None,
     global_counts: Counter[str],
-    candidate_labels: Sequence[str],
-) -> tuple[str, float]:
-    """Predict suffix label and conditional probability with global backoff."""
-    counts = context_counts.get(context_key)
-    if counts and sum(counts.values()) > 0:
-        total = sum(counts.values())
-        best_label, best_cnt = max(counts.items(), key=lambda item: (item[1], item[0]))
-        return best_label, best_cnt / total
-    if global_counts and sum(global_counts.values()) > 0:
-        total = sum(global_counts.values())
-        best_label, best_cnt = max(global_counts.items(), key=lambda item: (item[1], item[0]))
-        return best_label, best_cnt / total
-    fallback = sorted(candidate_labels)[0] if candidate_labels else ""
-    return fallback, 1.0 / max(1, len(candidate_labels))
+    labels: Sequence[str],
+    alpha: float = 1.0,
+) -> tuple[str, dict[str, float]]:
+    """Return top predicted label and Laplace-smoothed probability map over labels."""
+    active = counts if (counts and sum(counts.values()) > 0) else global_counts
+    total = sum(active.values())
+    denom = total + alpha * max(1, len(labels))
+    probs = {lbl: (active[lbl] + alpha) / denom for lbl in labels}
+    best_label = min(labels, key=lambda lbl: (-probs[lbl], lbl)) if labels else ""
+    return best_label, probs
 
 
 def evaluate_ngram_baselines(
@@ -69,8 +68,9 @@ def evaluate_ngram_baselines(
     *,
     test_fraction: float = 0.2,
     seed: int = 42,
+    alpha: float = 1.0,
 ) -> dict[str, Any]:
-    """Evaluate character and subword suffix predictors on a disjoint held-out folio split."""
+    """Evaluate character and stem-subword suffix-bucket predictors on held-out folios."""
     records = _iter_token_records(lines)
     train_keys, test_keys = split_folios_stratified(lines, test_fraction=test_fraction, seed=seed)
     train_set = set(train_keys)
@@ -79,8 +79,7 @@ def evaluate_ngram_baselines(
     train_tokens = [tok for sec, fol, tok in records if (sec, fol) in train_set]
     test_tokens = [tok for sec, fol, tok in records if (sec, fol) in test_set]
 
-    # Use token terminal segment (last 2 chars) as suffix target for baseline comparison
-    target_fn = lambda tok: tok[-2:] if len(tok) >= 2 else tok
+    target_fn = surface_ending_bucket
     labels = sorted({target_fn(tok) for tok in train_tokens + test_tokens})
 
     char_ctx_counts: dict[str, Counter[str]] = defaultdict(Counter)
@@ -92,10 +91,10 @@ def evaluate_ngram_baselines(
         global_label_counts[lbl] += 1
         char_ctx = tok[-3:-2] if len(tok) >= 3 else tok[:1]
         char_ctx_counts[char_ctx][lbl] += 1
-        for sw in _extract_subwords(tok):
+        for sw in _extract_stem_subwords(tok):
             subword_ctx_counts[sw][lbl] += 1
 
-    def _score_model(mode: str) -> dict[str, float | int]:
+    def _score_model(mode: str) -> dict[str, float | int | str]:
         correct = 0
         total = 0
         nll = 0.0
@@ -103,31 +102,35 @@ def evaluate_ngram_baselines(
             lbl = target_fn(tok)
             if mode == "char":
                 ctx = tok[-3:-2] if len(tok) >= 3 else tok[:1]
-                pred, prob = _predict_suffix_from_context(ctx, char_ctx_counts, global_label_counts, labels)
+                pred, probs = _smoothed_dist_and_pred(char_ctx_counts.get(ctx), global_label_counts, labels, alpha=alpha)
+                true_prob = probs.get(lbl, 1.0 / max(1, len(labels)))
             else:
-                subs = _extract_subwords(tok)
-                best_pred = ""
-                best_prob = -1.0
+                subs = _extract_stem_subwords(tok)
+                agg_probs: Counter[str] = Counter()
                 for sw in subs:
-                    pred, prob = _predict_suffix_from_context(sw, subword_ctx_counts, global_label_counts, labels)
-                    if prob > best_prob:
-                        best_prob = prob
-                        best_pred = pred
-                pred = best_pred
-                prob = max(best_prob, 1e-6)
+                    _, sw_probs = _smoothed_dist_and_pred(
+                        subword_ctx_counts.get(sw), global_label_counts, labels, alpha=alpha
+                    )
+                    for k, v in sw_probs.items():
+                        agg_probs[k] += v
+                n_subs = max(1, len(subs))
+                avg_probs = {k: v / n_subs for k, v in agg_probs.items()}
+                pred = min(labels, key=lambda k: (-avg_probs.get(k, 0.0), k)) if labels else ""
+                true_prob = avg_probs.get(lbl, 1.0 / max(1, len(labels)))
             if pred == lbl:
                 correct += 1
             total += 1
-            nll -= math.log(max(prob, 1e-6))
+            nll -= math.log(max(true_prob, 1e-12))
         acc = (correct / total) if total else 0.0
         ppl = math.exp(nll / total) if total else 1.0
         return {
+            "target": "surface_ending_bucket",
             "test_tokens": total,
             "accuracy": round(acc, 4),
             "perplexity": round(ppl, 4),
         }
 
-    heldout_ref = evaluate_heldout_folios(lines, test_fraction=test_fraction, seed=seed)
+    heldout_ref = evaluate_heldout_folios(lines, test_fraction=test_fraction, seed=seed, alpha=alpha)
     return {
         "seed": seed,
         "train_folios": len(train_set),
@@ -143,10 +146,11 @@ def main(argv: Iterable[str] | None = None) -> None:
     parser.add_argument("--corpus", type=Path, default=Path("data/ZL_ivtff_2b.txt"))
     parser.add_argument("--test-fraction", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--alpha", type=float, default=1.0)
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     lines = load_ivtff_lines(args.corpus)
-    summary = evaluate_ngram_baselines(lines, test_fraction=args.test_fraction, seed=args.seed)
+    summary = evaluate_ngram_baselines(lines, test_fraction=args.test_fraction, seed=args.seed, alpha=args.alpha)
     print("train_folios:", summary["train_folios"], "test_folios:", summary["test_folios"])
     print("char_ngram_baseline:", summary["char_ngram_baseline"])
     print("subword_ngram_baseline:", summary["subword_ngram_baseline"])
