@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software or the Fixed Vector Shorthand Model (FVSM) analysis pipeline, please cite it as below."
 title: "Voynich Manuscript Paleographic & FVSM Analysis Engine"
-version: 1.0.7
-date-released: 2026-11-21
+version: 6.0.0-alpha
+date-released: 2026-12-15
 doi: 10.5281/zenodo.24424967
 url: "https://github.com/DarmaniHirani/Voynich_Project"
 authors:
