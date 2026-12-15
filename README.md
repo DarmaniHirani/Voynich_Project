@@ -1,56 +1,44 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24424966.svg)](https://doi.org/10.5281/zenodo.24424966)
+# Voynich Structural Analysis Codebase
 
-# Voynich Manuscript Paleographic & FVSM Analysis Engine
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24424967.svg)](https://doi.org/10.5281/zenodo.24424967)
+> **Zenodo DOI (`10.5281/zenodo.24424967`):** Cite `v6.0.0-alpha` (`2026-12-15`) via `CITATION.cff` or `docs/TECHNICAL_REPORT.md`.
 
-## Citation
+Empirical, non-destructive structural classification and phrase-chunking tools for EVA/IVTFF Voynich Manuscript data.
 
-If you use this repository or the Fixed Vector Shorthand Model (FVSM) analysis pipeline in your research, please cite it using the Zenodo DOI:
+## Core Principles
+- **Empirical & non-destructive:** Raw corpus files (`data/ZL_ivtff_2b.txt`, `data/voynich_eva_full.txt`), baseline slice files (`raw_herbal_eva.txt`, `raw_f2v_h_eva.txt`, `raw_f3r_h_eva.txt`, `raw_f3v_h_eva.txt`, `raw_f4r_h_eva.txt`), legacy scripts (`src/test_raw_eva.py`, `src/preview_splits.py`), core rules, and lexicon files are left untouched.
+- **No forced glosses or merged variants:** Tokens are classified structurally without inventing translations or collapsing spelling/ending variants.
 
-* **Latest Version (Concept DOI):** `10.5281/zenodo.24424966`
-* **Version 1.0.7:** `10.5281/zenodo.24424967`
+## Modules & Tests
+- `src/voynich_v1_classifier.py`: Tokenization and frozen v1 stem/class rules (`BARE_AFX`, `PFX_QO`, `GALLOWS_CLUSTER`, `CH_SH_ROOT`, `DA_FAMILY`, `CONTENT_OTHER`).
+- `src/voynich_syntax_parser.py`: Contiguous structural chunking (`chunk_tokens`), placement classification (`classify_ivtff_placement`), and grammar summary statistics (`summarize_chunk_grammar`).
+- `src/run_corpus_report.py`: Read-only CLI summary across all five IVTFF ranges, `@P0` vs. `+P` prose chunks, and FVSM `→` alignment (`--json-out` and `--md-out` optional).
+- `tests/`: Unit test suites (`test_v1_classifier.py`, `test_syntax_parser.py`, `test_corpus_report.py`).
 
-```bibtex
-@software{hirani_2026_voynich_fvsm,
-  author       = {Hirani, Darmani},
-  title        = {Voynich Manuscript Paleographic \& FVSM Analysis Engine},
-  year         = 2026,
-  publisher    = {Zenodo},
-  version      = {1.0.7},
-  doi          = {10.5281/zenodo.24424967}
-}
+## Common Commands
+```bash
+python3 -m unittest discover -s tests -p "test_*.py" -v
+python3 -m src.run_corpus_report
 
-```
 
-## Quick Start
+## v2 Structural Verification
 
-~~~bash
-git clone https://github.com/DarmaniHirani/Voynich_Project.git
-cd Voynich_Project
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-~~~
+Additive v2 modules keep v1 classification, baseline slices, unmerged spelling/ending variants, and non-glossing rules intact:
 
-Run the main pipeline or engine verification tests:
+- `src/voynich_null_model.py`: Within-line permutation null baseline (`z`-scores and empirical `p`-values).
+- `src/voynich_context_clusters.py`: Distributional context slot profiling for `CONTENT_OTHER` tokens.
+- `src/voynich_heldout_eval.py`: Stratified `80/20` folio split evaluation for next-class and masked-suffix prediction.
+- `python3 -m src.run_corpus_report --v2`: Includes v2 metrics in report output and `--json` / `--json-out` exports.
 
-~~~bash
-python3 src/main_pipeline.py
-python3 src/test_fvsm_engine.py
-~~~
+- **Held-out suffix backoff (`min_k5_support=3`):** `evaluate_heldout_folios` uses a `k5` stem-in-context backoff (`(v1_class, chunk_type, prev_class, next_class, stem)`) with fallback to `k4` (`(v1_class, chunk_type, prev_class, next_class)`), preserving unmerged surface variants without forced glosses.
+## v3 Paradigm Clustering
 
-## Key Modules (`src/`)
+Additive v3 paradigm clustering (`k5 -> kp -> k4`) improves rare-stem suffix prediction on stratified `80/20` held-out folios (`seed=42`, `min_k5_support=3`, `min_kp_support=3`) while keeping surface variants unmerged and avoiding forced glosses:
 
-- **Pipeline & Decipherment:** `main_pipeline.py`, `fvsm_full_decipherer.py`, `fvsm_full_automator.py`, `fvsm_codex_batch_engine.py`, `vectorized_engine.py`
-- **Validation & Controls:** `test_fvsm_engine.py`, `verify_robustness.py`, `monte_carlo_test.py`, `adversarial_control_test.py`, `eva_validation_test.py`, `kfold_validation_test.py`
-- **Visual Dashboards & Notes:** `fvsm_codex_master_dashboard.html`, `fvsm_matrix_dashboard.html`, `codex_research_log.md`
+- `src/voynich_paradigm_clusters.py`: Fits stem paradigm buckets strictly on training folios and evaluates `k5 -> kp -> k4` backoff (`0.5702` held-out accuracy and `4.4308` perplexity vs. `0.4742` / `5.1990` for `k5 -> k4`, and `0.4667` / `5.2854` under shuffled-paradigm control).
+- `tests/test_v3_paradigm_clusters.py`: Verifies training-only paradigm fitting, `k5 -> kp -> k4` accuracy/perplexity gains over `k5 -> k4` and shuffled controls, and expected `kp` bucket hit counts.
+- `python3 -m src.run_corpus_report --v2 --v3`: Includes both v2 structural verification and v3 paradigm backoff metrics in report output and `--json` / `--json-out` exports.
 
-## Verification Baseline (`v1.0.8`)
-
-- **Lexicon & EVA Coverage:** 183 stems across 7 domains; **69.71%** (748/1,073) token coverage across 171 cleaned lines in `data/voynich_eva_full.txt`.
-- **Transition Significance:** **100.00%** full-corpus compliance vs. **77.76%** shuffled mean (`p < 0.001`, 0/1,000 ties) and **99.78%** 5-fold out-of-sample match vs. **77.61%** shuffled mean (`p < 0.001`).
-
-## Verification Baseline (`v1.0.9`)
-
-- **Lexicon & Corpus Cleanup:** 205 mapped EVA stems in `data/fvsm_master_lexicon.json`; 47 embedded report/sector header lines commented out in `data/voynich_eva_full.txt`; 6 morphological class tags added to `CLASS_LABELS` in `src/eva_validation_test.py`.
-- **EVA Coverage & Transition Significance:** **98.18%** (864/880) active token coverage with **100.00%** real transition compliance (`p = 0.00000` across full corpus, 5-fold cross-validation, adversarial control, and 1,000-run Monte Carlo tests; remaining 16 tokens are gloss/translation descriptors: `STREAM`, `SOLAR`, `POSITION`).
-- **Broader Audits:** **100.0%** compliance across `full_manuscript_audit` (19/19 lines) and **100.00%** compliance across `expanded_corpus_audit` (144 tokens, 19 lines, 0 syntax collisions).
+### `v6` Structural Anchor Alignment (`--v6`)
+- `src/voynich_anchor_alignment.py`: Measures Zodiac sequence continuity (`f67r–f73v`) and cross-section Herbal `@P0` opener links into Pharmaceutical (`f88r–f102v`) and Recipes (`f103r–f116v`).
+- Run unified report across all stages (`v1`–`v6`): `python3 -m src.run_corpus_report --v6 --json-out /tmp/voynich_v6_report.json`
