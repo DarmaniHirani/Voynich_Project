@@ -1,7 +1,7 @@
 # Voynich Structural Analysis Codebase
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24424967.svg)](https://doi.org/10.5281/zenodo.24424967)
-> **Zenodo DOI (`10.5281/zenodo.24424967`):** Cite `v6.0.0-alpha` (`2026-12-15`) via `CITATION.cff` or `docs/TECHNICAL_REPORT.md`.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19124854.svg)](https://doi.org/10.5281/zenodo.19124854)
+> **Zenodo DOI (`10.5281/zenodo.19124854`):** Cite `v6.0.0-alpha` (`2026-12-15`) via `CITATION.cff` or `docs/TECHNICAL_REPORT.md`.
 
 Empirical, non-destructive structural classification and phrase-chunking tools for EVA/IVTFF Voynich Manuscript data.
 

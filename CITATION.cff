@@ -1,10 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this software or the Fixed Vector Shorthand Model (FVSM) analysis pipeline, please cite it as below."
-title: "Voynich Manuscript Paleographic & FVSM Analysis Engine"
-version: 6.0.0-alpha
-date-released: 2026-12-15
-doi: 10.5281/zenodo.24424967
-url: "https://github.com/DarmaniHirani/Voynich_Project"
+message: "If you use this software or empirical benchmarks in your research, please cite it as below."
+title: "Voynich Structural Morphology, Syntax, Paradigm Backoff, and Anchor Alignment Pipeline (v1–v7)"
+version: "7.0.0"
+date-released: "2026-12-15"
+doi: 10.5281/zenodo.19124854
 authors:
   - family-names: "Hirani"
     given-names: "Darmani"
+repository-code: "https://github.com/DarmaniHirani/Voynich_Project"
+keywords:
+  - Voynich Manuscript
+  - Computational Linguistics
+  - Historical Linguistics
+  - Morphological Segmentation
+  - Distributional Semantics
