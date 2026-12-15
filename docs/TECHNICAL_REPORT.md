@@ -1,20 +1,32 @@
-# Technical Report: Structural Grammar, Paradigm Backoff, and Cross-Section Anchors (`v1`–`v7`)
+# Voynich Structural Morphology, Syntax, Paradigm Backoff, and Anchor Alignment (v1–v8)
 
-## 1. Non-Destructive Empirical Principles
-- **Baseline integrity:** Raw IVTFF/EVA inputs (`data/ZL_ivtff_2b.txt`, `data/voynich_eva_full.txt`), baseline EVA slices, and legacy scripts (`src/test_raw_eva.py`, `src/preview_splits.py`, `src/decode_candidates.py`) remain untouched.
-- **No forced glosses or collapsed variants:** Surface spellings and endings remain unmerged without speculative semantic glosses.
+- **Repository:** `https://github.com/DarmaniHirani/Voynich_Project`
+- **Zenodo DOI:** `10.5281/zenodo.19124854`
+- **Release Tag:** `v7.0.0` (with `v8` baseline comparison suite)
 
-## 2. Corpus Scope & Stratified `80/20` Folio Evaluation
-- Five primary IVTFF section ranges are tracked in `src/run_corpus_report.py`: `HERBAL_F1R_F25V`, `BIOLOGICAL_F75R_F84V`, `RECIPES_F103R_F116V`, `ASTRONOMICAL_F67R_F73V`, and `PHARMACEUTICAL_F88R_F102V`.
-- Held-out evaluation uses a reproducible stratified `80/20` folio split (`seed=42`) where training folios alone supply stem paradigm clusters (`k5 -> kp -> k4`) with support thresholds (`min_k5_support=3`, `min_kp_support=3`).
+## 1. Architecture Overview (v1–v7)
+1. **Token & Placement Classification (`v1`):** Parses IVTFF lines (`data/ZL_ivtff_2b.txt`), classifies placement types (`LABEL`, prose/paragraph slots, etc.), and preserves EVA surface variants without forced variant merging or unverified semantic glosses.
+2. **Permutation Null Models & Held-Out Evaluation (`v2`):** Evaluates structural metrics against deterministic permutation nulls and stratified disjoint `(section_key, folio)` splits (`split_folios_stratified`, `evaluate_heldout_folios`).
+3. **Paradigm Clustering & Backoff (`v3`–`v5`):** Models suffix and ending distributions across training folios and cross-section transfers.
+4. **Folio Anchors, Co-Occurrence & Zodiac Probes (`v6`–`v7`):** Links Herbal `@P0` stems to Pharmaceutical (`f88r–f102v`) and Recipe (`f103r–f116v`) sections, inspects co-occurrence patterns, and tests Zodiac ring labels (`f70v1–f73v`) and cross-folio constraints against null baselines.
 
-## 3. Summary of Evaluation & Ablation Benchmarks
-- **Paradigm backoff (`k5 -> kp -> k4`):** Reaches `0.5702` held-out suffix accuracy and `4.4308` perplexity on the `80/20` folio split (`seed=42`), outperforming `k5 -> k4` (`0.4742` accuracy, `5.1990` perplexity) and the shuffled-paradigm control (`0.4667` accuracy, `5.2854` perplexity).
-- **Null baseline:** Within-line permutation tests preserve line token multisets while establishing structural significance against randomized word ordering.
-- **Cross-section & co-occurrence anchors (`v6`–`v7`):** Tracks Zodiac sequence continuity across `f67r–f73v` (`26` folios, `25` transitions, `131` repeated stems), Herbal `@P0` opener links (`36` stems: `15` reappearing, `21` unlinked), and co-occurrences of the `15` linked stems across Pharmaceutical (`f88r–f102v`) and Recipes (`f103r–f116v`).
+## 2. v8 Baseline Comparison Suite & Observed Split Metrics
+`src/voynich_ngram_baselines.py` evaluates character and subword suffix predictors on the exact same stratified `(section_key, folio)` split (`--test-fraction 0.2`, `--seed 42`, `181` train folios, `46` held-out folios, `7,729` held-out tokens):
+- **Character n-gram baseline (`seed=42`):** `accuracy = 0.4403`, `perplexity = 2.5412` (`test_tokens = 7729`).
+- **Subword n-gram baseline (`seed=42`):** `accuracy = 0.877`, `perplexity = 1.1459` (`test_tokens = 7729`).
+- **Test suite status:** All `34 / 34` unit tests pass (`python3 -m unittest discover -s tests -p "test_*.py" -v`).
 
-## 4. Reproduction Commands
+## 3. Exact CLI Reproduction Commands
+
 ```bash
+cd /Users/kalpeshhirani/Downloads/Voynich_Project-main
+
+# Run full unit test suite
 python3 -m unittest discover -s tests -p "test_*.py" -v
-python3 -m src.run_corpus_report --v6 --json-out /tmp/voynich_v6_report.json
+
+# Run held-out evaluation CLI
+python3 -m src.voynich_heldout_eval --seed 42
+
+# Run v8 character and subword n-gram baselines on the same split
+python3 -m src.voynich_ngram_baselines --seed 42
 
