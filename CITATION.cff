@@ -3,7 +3,7 @@ message: "If you use this software or empirical benchmarks in your research, ple
 title: "Voynich Structural Morphology, Syntax, Paradigm Backoff, and Anchor Alignment Pipeline (v1–v7)"
 version: "7.0.0"
 date-released: "2026-12-15"
-doi: 10.5281/zenodo.24424967
+doi: 10.5281/zenodo.19124854
 authors:
   - family-names: "Hirani"
     given-names: "Darmani"
