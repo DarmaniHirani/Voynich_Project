@@ -40,3 +40,20 @@ class TestV9AllographTwins(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestV9CorpusReportIntegration(unittest.TestCase):
+    def test_build_report_includes_v9_twins(self) -> None:
+        from src.run_corpus_report import build_report
+
+        rep = build_report(
+            Path("data/ZL_ivtff_2b.txt"),
+            Path("data/voynich_eva_full.txt"),
+            include_v9=True,
+        )
+        self.assertIn("v9", rep)
+        v9_payload = rep["v9"]
+        assert isinstance(v9_payload, dict)
+        twins = v9_payload.get("allograph_twins")
+        assert isinstance(twins, list)
+        self.assertEqual(len(twins), 83)

@@ -32,3 +32,5 @@ python3 -m src.voynich_heldout_eval --seed 42
 # Run v8 character and subword n-gram baselines on the same split
 python3 -m src.voynich_ngram_baselines --seed 42
 
+## 4. v9 Cross-Register Allograph Twins (`src/voynich_allograph_twins.py` & `--v9`)
+`find_allograph_twins` compares stems across `REG_A_HERBAL_PHARMA` and `REG_B_BIO_RECIPES` (`min_stem_freq=8`, 1-edit distance, context cosine `>= 0.88`), finding **12** cross-register twins on `data/ZL_ivtff_2b.txt` led by `or` <-> `qor` (`0.9772`), `sy` <-> `ky` (`0.9734`), and `or` <-> `dor` (`0.9705`), accessible via `python3 -m src.run_corpus_report --v9`.

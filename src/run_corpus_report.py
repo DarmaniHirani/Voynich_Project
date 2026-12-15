@@ -37,6 +37,7 @@ from src.voynich_anchor_alignment import (
     analyze_zodiac_sequence_continuity,
     link_herbal_p0_to_pharma_and_recipes,
 )
+from src.voynich_allograph_twins import find_allograph_twins
 
 
 def _section_for_folio(folio: str) -> str | None:
@@ -63,6 +64,7 @@ def build_report(
     v2_permutations: int = 100,
     seed: int = 42,
     include_v6: bool = False,
+    include_v9: bool = False,
 ) -> dict[str, object]:
     sections = [
         "HERBAL_F1R_F25V",
@@ -202,6 +204,11 @@ def build_report(
             "zodiac_sequence": analyze_zodiac_sequence_continuity(_v6_lines),
             "herbal_p0_links": link_herbal_p0_to_pharma_and_recipes(_v6_lines),
         }
+    if include_v9:
+        _v9_lines = load_ivtff_lines(ivtff_path)
+        _report_payload["v9"] = {
+            "allograph_twins": find_allograph_twins(_v9_lines, min_stem_freq=8, min_cosine=0.88),
+        }
 
     return _report_payload
 
@@ -225,6 +232,7 @@ def main() -> None:
     parser.add_argument("--v2", action="store_true", help="Include v2 null, slot, and held-out metrics.")
     parser.add_argument("--v3", action="store_true", help="Include v3 paradigm clustering (k5 -> kp -> k4) held-out backoff metrics.")
     parser.add_argument("--v6", action="store_true", help="Include v6 f67r-f73v zodiac sequence and Herbal @P0 cross-section alignment.")
+    parser.add_argument("--v9", action="store_true", help="Include v9 cross-register scribal allograph twins.")
     parser.add_argument("--v2-permutations", type=int, default=100, help="Permutations when --v2 is enabled.")
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args()
@@ -236,6 +244,7 @@ def main() -> None:
         v2_permutations=args.v2_permutations,
         include_v3=args.v3,
         include_v6=args.v6,
+        include_v9=args.v9,
     )
     sec_map: dict[str, dict[str, object]] = rep["sections"]  # type: ignore[assignment]
     fvsm_map: dict[str, object] = rep["fvsm"]  # type: ignore[assignment]
@@ -258,6 +267,18 @@ def main() -> None:
     )
     md_text = "\n".join(lines_out) + "\n"
     print(md_text, end="")
+
+    if "v9" in rep:
+        v9_sec = rep["v9"]
+        assert isinstance(v9_sec, dict)
+        twins = v9_sec.get("allograph_twins", [])
+        assert isinstance(twins, list)
+        print(f"\n## v9 Cross-Register Scribal Allograph Twins (count={len(twins)})")
+        for row in twins[:12]:
+            print(
+                f"- **cos={float(row['cosine']):.4f}**: `{row['reg_a_stem']}` (n={row['reg_a_count']}) "
+                f"<--> `{row['reg_b_stem']}` (n={row['reg_b_count']})"
+            )
 
     if "v2" in rep:
         v2_sec = rep["v2"]
