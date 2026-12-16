@@ -40,3 +40,6 @@ python3 -m src.voynich_ngram_baselines --seed 42
 
 ## 6. v11 Position-Aware Suffix Prediction (`src/voynich_position_suffix_model.py` & `--v11`)
 `evaluate_position_aware_backoff` conditions `k5` on the four-slot line-boundary label (`P0_INIT`, `LINE_INIT`, `MEDIAL`, `LINE_FINAL`) before backing off to `kp` and `k4` on stratified held-out folios (`seed=42`, `min_line_len=3`), achieving `0.5737` accuracy (`perplexity = 4.3941`) vs. `0.5702` baseline (`+0.0035` delta) across `7,471` test tokens without merging surface variants or applying forced glosses.
+
+## 7. v12 Single-Folio Chunk & Boundary Inspector (`src/voynich_folio_inspector.py` & `--folio`)
+`inspect_folio_lines` and `format_folio_inspection` provide a JSON-serializable single-folio inspector pairing syntactic chunks (`chunk_tokens`) with four-slot boundary labels (`P0_INIT`, `LINE_INIT`, `MEDIAL`, `LINE_FINAL`), unmerged surface stems (`_extract_surface_stem`), and surface ending buckets (`surface_ending_bucket`) via `--folio` and `--folio-max-lines` in `src/run_corpus_report.py`.

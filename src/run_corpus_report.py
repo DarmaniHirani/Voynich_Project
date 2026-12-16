@@ -7,6 +7,7 @@ from src.voynich_heldout_eval import evaluate_heldout_folios
 from src.voynich_null_model import load_ivtff_lines
 from src.voynich_line_boundary_grammar import analyze_line_boundary_polarity
 from src.voynich_position_suffix_model import evaluate_position_aware_backoff
+from src.voynich_folio_inspector import format_folio_inspection, inspect_folio_lines
 from src.voynich_paradigm_clusters import evaluate_paradigm_backoff
 from src.voynich_null_model import load_ivtff_lines, run_within_line_permutation_null
 
@@ -69,6 +70,8 @@ def build_report(
     include_v9: bool = False,
     include_v10: bool = False,
     include_v11: bool = False,
+    folio: str | None = None,
+    folio_max_lines: int | None = None,
 ) -> dict[str, object]:
     sections = [
         "HERBAL_F1R_F25V",
@@ -219,6 +222,9 @@ def build_report(
     if include_v11:
         _v11_lines = load_ivtff_lines(ivtff_path)
         _report_payload["v11"] = evaluate_position_aware_backoff(_v11_lines, seed=seed)
+    if folio:
+        _folio_lines = load_ivtff_lines(ivtff_path)
+        _report_payload["folio_inspection"] = inspect_folio_lines(_folio_lines, folio, max_lines=folio_max_lines)
 
     return _report_payload
 
@@ -245,6 +251,8 @@ def main() -> None:
     parser.add_argument("--v9", action="store_true", help="Include v9 cross-register scribal allograph twins.")
     parser.add_argument("--v10", action="store_true", help="Include v10 line-boundary grammatical polarity.")
     parser.add_argument("--v11", action="store_true", help="Include v11 position-aware suffix prediction.")
+    parser.add_argument("--folio", type=str, default=None, help="Inspect a single folio's chunks and boundary slots.")
+    parser.add_argument("--folio-max-lines", type=int, default=None, help="Optional line cap when --folio is set.")
     parser.add_argument("--v2-permutations", type=int, default=100, help="Permutations when --v2 is enabled.")
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args()
@@ -259,6 +267,8 @@ def main() -> None:
         include_v9=args.v9,
         include_v10=args.v10,
         include_v11=args.v11,
+        folio=args.folio,
+        folio_max_lines=args.folio_max_lines,
     )
     sec_map: dict[str, dict[str, object]] = rep["sections"]  # type: ignore[assignment]
     fvsm_map: dict[str, object] = rep["fvsm"]  # type: ignore[assignment]
@@ -313,6 +323,11 @@ def main() -> None:
             f"delta={v11_sec.get('delta_accuracy')}, "
             f"ppl={v11_sec.get('perplexity')})"
         )
+
+    if "folio_inspection" in rep:
+        f_sec = rep["folio_inspection"]
+        assert isinstance(f_sec, dict)
+        print("\n" + format_folio_inspection(f_sec))
 
     if "v2" in rep:
         v2_sec = rep["v2"]
