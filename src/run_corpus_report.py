@@ -5,6 +5,8 @@ from __future__ import annotations
 from src.voynich_context_clusters import cluster_content_other
 from src.voynich_heldout_eval import evaluate_heldout_folios
 from src.voynich_null_model import load_ivtff_lines
+from src.voynich_line_boundary_grammar import analyze_line_boundary_polarity
+from src.voynich_position_suffix_model import evaluate_position_aware_backoff
 from src.voynich_paradigm_clusters import evaluate_paradigm_backoff
 from src.voynich_null_model import load_ivtff_lines, run_within_line_permutation_null
 
@@ -65,6 +67,8 @@ def build_report(
     seed: int = 42,
     include_v6: bool = False,
     include_v9: bool = False,
+    include_v10: bool = False,
+    include_v11: bool = False,
 ) -> dict[str, object]:
     sections = [
         "HERBAL_F1R_F25V",
@@ -209,6 +213,12 @@ def build_report(
         _report_payload["v9"] = {
             "allograph_twins": find_allograph_twins(_v9_lines, min_stem_freq=8, min_cosine=0.88),
         }
+    if include_v10:
+        _v10_lines = load_ivtff_lines(ivtff_path)
+        _report_payload["v10"] = analyze_line_boundary_polarity(_v10_lines)
+    if include_v11:
+        _v11_lines = load_ivtff_lines(ivtff_path)
+        _report_payload["v11"] = evaluate_position_aware_backoff(_v11_lines, seed=seed)
 
     return _report_payload
 
@@ -233,6 +243,8 @@ def main() -> None:
     parser.add_argument("--v3", action="store_true", help="Include v3 paradigm clustering (k5 -> kp -> k4) held-out backoff metrics.")
     parser.add_argument("--v6", action="store_true", help="Include v6 f67r-f73v zodiac sequence and Herbal @P0 cross-section alignment.")
     parser.add_argument("--v9", action="store_true", help="Include v9 cross-register scribal allograph twins.")
+    parser.add_argument("--v10", action="store_true", help="Include v10 line-boundary grammatical polarity.")
+    parser.add_argument("--v11", action="store_true", help="Include v11 position-aware suffix prediction.")
     parser.add_argument("--v2-permutations", type=int, default=100, help="Permutations when --v2 is enabled.")
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args()
@@ -245,6 +257,8 @@ def main() -> None:
         include_v3=args.v3,
         include_v6=args.v6,
         include_v9=args.v9,
+        include_v10=args.v10,
+        include_v11=args.v11,
     )
     sec_map: dict[str, dict[str, object]] = rep["sections"]  # type: ignore[assignment]
     fvsm_map: dict[str, object] = rep["fvsm"]  # type: ignore[assignment]
@@ -279,6 +293,26 @@ def main() -> None:
                 f"- **cos={float(row['cosine']):.4f}**: `{row['reg_a_stem']}` (n={row['reg_a_count']}) "
                 f"<--> `{row['reg_b_stem']}` (n={row['reg_b_count']})"
             )
+
+    if "v10" in rep:
+        v10_sec = rep["v10"]
+        assert isinstance(v10_sec, dict)
+        ratios = v10_sec.get("polarity_ratios", {})
+        totals = v10_sec.get("slot_totals", {})
+        print("\n## v10 Line-Boundary Grammatical Polarity")
+        print(f"- **slot_totals**: {totals}")
+        print(f"- **polarity_ratios**: {ratios}")
+
+    if "v11" in rep:
+        v11_sec = rep["v11"]
+        assert isinstance(v11_sec, dict)
+        print("\n## v11 Position-Aware Suffix Prediction")
+        print(
+            f"- **accuracy**: {v11_sec.get('accuracy')} "
+            f"(baseline={v11_sec.get('baseline_accuracy')}, "
+            f"delta={v11_sec.get('delta_accuracy')}, "
+            f"ppl={v11_sec.get('perplexity')})"
+        )
 
     if "v2" in rep:
         v2_sec = rep["v2"]

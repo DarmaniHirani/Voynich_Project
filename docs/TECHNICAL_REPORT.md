@@ -34,3 +34,9 @@ python3 -m src.voynich_ngram_baselines --seed 42
 
 ## 4. v9 Cross-Register Allograph Twins (`src/voynich_allograph_twins.py` & `--v9`)
 `find_allograph_twins` compares stems across `REG_A_HERBAL_PHARMA` and `REG_B_BIO_RECIPES` (`min_stem_freq=8`, 1-edit distance, context cosine `>= 0.88`), finding **12** cross-register twins on `data/ZL_ivtff_2b.txt` led by `or` <-> `qor` (`0.9772`), `sy` <-> `ky` (`0.9734`), and `or` <-> `dor` (`0.9705`), accessible via `python3 -m src.run_corpus_report --v9`.
+
+## 5. v10 Line-Boundary Grammatical Polarity (`src/voynich_line_boundary_grammar.py` & `--v10`)
+`analyze_line_boundary_polarity` evaluates four positional slots (`P0_INIT`, `LINE_INIT`, `MEDIAL`, `LINE_FINAL`) across initial character groups, surface ending buckets, token classes, and syntax chunks on `data/ZL_ivtff_2b.txt` without merging surface variants or applying forced glosses, confirming strong `P0_INIT` `p-` onset enrichment (`> 40.0x` vs. `MEDIAL`), `LINE_FINAL` `qo-` suppression (`< 0.70x` vs. `MEDIAL`), `-dy` closure enrichment, and higher `CORE_RUN` chunk share in `MEDIAL` than `LINE_FINAL`, accessible via `python3 -m src.run_corpus_report --v10`.
+
+## 6. v11 Position-Aware Suffix Prediction (`src/voynich_position_suffix_model.py` & `--v11`)
+`evaluate_position_aware_backoff` conditions `k5` on the four-slot line-boundary label (`P0_INIT`, `LINE_INIT`, `MEDIAL`, `LINE_FINAL`) before backing off to `kp` and `k4` on stratified held-out folios (`seed=42`, `min_line_len=3`), achieving `0.5737` accuracy (`perplexity = 4.3941`) vs. `0.5702` baseline (`+0.0035` delta) across `7,471` test tokens without merging surface variants or applying forced glosses.
